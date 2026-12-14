@@ -15,7 +15,7 @@ The website-content field in the brief was empty, so this audit uses the actual 
 | Routes | `/menu`, `/events`, `/contact` added to `server/server.js`; `.html` versions 301-redirect to clean URLs. |
 | Homepage | Title, meta description, canonical, OG/Twitter tags, complete `CafeOrCoffeeShop` schema, H1 kicker, nav links, crawlable hours and menu fallback, phone/email/Threads in the visit section and footer. |
 | Crawling | `server/public/robots.txt` and `server/public/sitemap.xml` added. |
-| Domain | Every canonical tag, `og:url`, schema `url`/`@id`, sitemap entry, robots.txt directive and documentation reference switched from the old `erlbrew.codigital.services` host to the live `https://erlbrewcafe.page`. The API's CORS allow-list now names only that origin. |
+| Domain | Every canonical tag, `og:url`, schema `url`/`@id`, sitemap entry, robots.txt directive and documentation reference use the live `https://erlbrewcafe.page` domain. The API's CORS allow-list now names only that origin. |
 | Crawler files | `robots.txt` and `sitemap.xml` are served `no-cache` instead of 7-day `max-age`, so a sitemap or domain change reaches crawlers instead of being frozen at the edge for a week. |
 | Lead form | Public `POST /api/events/inquiries` is now exempt from the admin-session check that was blocking it. |
 | Hours | `server/init.sql` seed corrected to daily 8:00 AM–9:00 PM. Production database still needs the migration below. |
@@ -456,7 +456,7 @@ app.use((req, res, next) => {
 
 Choose one canonical host (`https://erlbrewcafe.com`, not `www`) and redirect the other. Test with `curl -I` before telling Google anything changed.
 
-> **Note:** `erlbrew.codigital.services` was the previous host. Every canonical tag, `og:url`, schema `url`/`@id`, sitemap entry, robots.txt directive and documentation reference was switched to `https://erlbrewcafe.page` on 14 December 2026, and the API's CORS allow-list now names only that origin. The old host no longer serves the site and is not indexed.
+> **Note:** Every canonical tag, `og:url`, schema `url`/`@id`, sitemap entry, robots.txt directive and documentation reference uses `https://erlbrewcafe.page` as of 14 December 2026, and the API's CORS allow-list names only that origin.
 
 ---
 

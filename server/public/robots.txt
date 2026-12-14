@@ -1,4 +1,4 @@
-# robots.txt — Erlbrew Cafe
+# robots.txt - Erlbrew Cafe
 # https://erlbrewcafe.page/
 
 User-agent: *

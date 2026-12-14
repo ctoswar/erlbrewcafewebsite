@@ -1,5 +1,5 @@
 # robots.txt — Erlbrew Cafe
-# https://erlbrew.codigital.services/
+# https://erlbrewcafe.page/
 
 User-agent: *
 Allow: /
@@ -16,4 +16,4 @@ Allow: /uploads/
 Allow: /og/
 Allow: /seo-pages.css
 
-Sitemap: https://erlbrew.codigital.services/sitemap.xml
+Sitemap: https://erlbrewcafe.page/sitemap.xml

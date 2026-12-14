@@ -39,17 +39,32 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       imgSrc: ["'self'", 'data:'],
-      connectSrc: ["'self'"],
+      connectSrc: ["'self'", 'https://cloudflareinsights.com'],
       // cdn.jsdelivr.net serves the motion stack (Lenis · GSAP ScrollTrigger · Three.js)
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+      // static.cloudflareinsights.com serves the Cloudflare Web Analytics beacon,
+      // which Cloudflare injects at the edge on every page.
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://static.cloudflareinsights.com'],
       frameSrc: ["'self'", 'https://www.google.com'],
     },
   },
 }));
 
-const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || '*';
-if (allowedOrigins === '*' && isProd) {
-  console.warn('[Security] ALLOWED_ORIGINS not set — CORS is wide open in production');
+// CORS: only the listed browser origins may read API responses.
+// The cors middleware matches these as EXACT strings against the browser's
+// Origin header — scheme + host, with no trailing slash and no port — so
+// "https://erlbrewcafe.page/" would never match and would break the API.
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+if (!allowedOrigins.length) {
+  if (isProd) {
+    console.warn('[Security] ALLOWED_ORIGINS not set — CORS is wide open in production');
+  }
+  allowedOrigins.push('*');
+} else {
+  console.log(`[Security] CORS restricted to: ${allowedOrigins.join(', ')}`);
 }
 app.use(cors({
   origin: allowedOrigins,
@@ -84,6 +99,11 @@ app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders: (res, filePath) => {
     // HTML must revalidate so menu/hours edits go live immediately.
     if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+    // Crawler control files must revalidate too. A 7-day cached robots.txt keeps
+    // pointing search engines at a stale sitemap long after the sitemap changed.
+    if (filePath.endsWith('robots.txt') || filePath.endsWith('sitemap.xml')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
   },
 }));
 

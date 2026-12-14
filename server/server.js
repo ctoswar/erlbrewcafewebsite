@@ -79,6 +79,21 @@ app.use(compression());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
+// ── Canonical host redirect ────────────────────────────────────────────────
+// The site moved off erlbrew.codigital.services to erlbrewcafe.page. If the
+// old host still routes here — a tunnel hostname, a stale DNS record, an old
+// link — send a 301 to the SAME path on the live domain so crawlers and link
+// equity follow the move instead of landing on a duplicate copy.
+const CANONICAL_HOST = 'erlbrewcafe.page';
+const LEGACY_HOSTS = new Set(['erlbrew.codigital.services']);
+app.use((req, res, next) => {
+  const host = (req.hostname || '').toLowerCase();
+  if (LEGACY_HOSTS.has(host)) {
+    return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`);
+  }
+  next();
+});
+
 // ── Canonical SEO page URLs ────────────────────────────────────────────────
 // The .html files are implementation details. Keep one indexable URL per page.
 const seoRedirects = {

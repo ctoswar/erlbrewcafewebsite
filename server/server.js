@@ -64,12 +64,27 @@ app.use(compression());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
+// ── Canonical SEO page URLs ────────────────────────────────────────────────
+// The .html files are implementation details. Keep one indexable URL per page.
+const seoRedirects = {
+  '/menu.html': '/menu',
+  '/events.html': '/events',
+  '/contact.html': '/contact',
+};
+for (const [from, to] of Object.entries(seoRedirects)) {
+  app.get(from, (req, res) => res.redirect(301, to));
+}
+
 // ── Static files ───────────────────────────────────────────────────────────
 // Serve built assets (compiled Tailwind CSS, etc.)
 app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: isProd ? '7d' : 0,
   etag: true,
   lastModified: true,
+  setHeaders: (res, filePath) => {
+    // HTML must revalidate so menu/hours edits go live immediately.
+    if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+  },
 }));
 
 // Serve uploaded images
@@ -93,6 +108,13 @@ app.get('/privacy', legalPage('privacy.html'));
 app.get('/cookies', legalPage('cookies.html'));
 app.get('/terms',   legalPage('terms.html'));
 
+// ── Indexable cafe pages ───────────────────────────────────────────────────
+// Each one is static HTML with its own title, canonical and JSON-LD so it can
+// be crawled without waiting for the menu/hours API calls on the homepage.
+app.get('/menu',    legalPage('menu.html'));
+app.get('/events',  legalPage('events.html'));
+app.get('/contact', legalPage('contact.html'));
+
 // ── Admin login (no auth required) ─────────────────────────────────────────
 app.get('/admin/login', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin-login.html'));
@@ -107,8 +129,10 @@ app.get('/erlbrew-admin.html', requireSession, (req, res) => res.redirect(301, '
 // Admin logout
 app.post('/api/admin/logout', requireSessionAPI, logoutUser);
 
-// Protect all non-GET API requests with session auth
+// Protect all non-GET API requests with session auth, except the one
+// genuinely public write endpoint: the event inquiry form.
 app.use('/api', (req, res, next) => {
+  if (req.method === 'POST' && req.path === '/events/inquiries') return next();
   if (req.method !== 'GET') return requireSessionAPI(req, res, next);
   next();
 });

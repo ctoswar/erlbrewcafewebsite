@@ -17,6 +17,9 @@ services:
       PORT: 3000
       ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
       # ADMIN_PASSWORD_HASH is NOT set here — it's loaded from the mounted .env via dotenv
+      # CORS: only the live public domain may call the API from a browser.
+      # No trailing slash — browsers send the Origin header without one.
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-https://erlbrewcafe.page}"
     volumes:
       # Mount .env so you can edit credentials without rebuilding the image
       - ./server/.env:/app/server/.env

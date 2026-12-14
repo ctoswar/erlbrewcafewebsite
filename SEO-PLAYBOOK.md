@@ -1,7 +1,7 @@
 # Erlbrew Cafe — Local SEO & Social Playbook
 
 Prepared for **Erlbrew Cafe**, San Sebastian, Kawit, Cavite, Philippines.
-Website: https://erlbrew.codigital.services/ · Prepared 14 December 2026.
+Website: https://erlbrewcafe.page/ · Prepared 14 December 2026.
 
 The website-content field in the brief was empty, so this audit uses the actual files in this repository and the public business details supplied. Copy is written in the cafe's voice: warm, quiet, specific. No best-seller, capacity, parking, WiFi or pricing claims have been invented. Anything still unconfirmed is marked **[NEEDS INFO]** and collected at the end.
 
@@ -15,6 +15,8 @@ The website-content field in the brief was empty, so this audit uses the actual 
 | Routes | `/menu`, `/events`, `/contact` added to `server/server.js`; `.html` versions 301-redirect to clean URLs. |
 | Homepage | Title, meta description, canonical, OG/Twitter tags, complete `CafeOrCoffeeShop` schema, H1 kicker, nav links, crawlable hours and menu fallback, phone/email/Threads in the visit section and footer. |
 | Crawling | `server/public/robots.txt` and `server/public/sitemap.xml` added. |
+| Domain | Every canonical tag, `og:url`, schema `url`/`@id`, sitemap entry, robots.txt directive and documentation reference switched from the old `erlbrew.codigital.services` host to the live `https://erlbrewcafe.page`. The API's CORS allow-list now names only that origin. |
+| Crawler files | `robots.txt` and `sitemap.xml` are served `no-cache` instead of 7-day `max-age`, so a sitemap or domain change reaches crawlers instead of being frozen at the edge for a week. |
 | Lead form | Public `POST /api/events/inquiries` is now exempt from the admin-session check that was blocking it. |
 | Hours | `server/init.sql` seed corrected to daily 8:00 AM–9:00 PM. Production database still needs the migration below. |
 | Images | `server/public/og/erlbrew-cafe-kawit.jpg` (1200×630 social card) and `server/public/og/erlbrew-logo-official.jpg` (the existing square logo) added. |
@@ -219,18 +221,18 @@ Paste this in the `<head>` of the homepage, replacing the existing block. It mat
 {
   "@context": "https://schema.org",
   "@type": "CafeOrCoffeeShop",
-  "@id": "https://erlbrew.codigital.services/#cafe",
+  "@id": "https://erlbrewcafe.page/#cafe",
   "name": "Erlbrew Cafe",
   "alternateName": "Erlbrew Café",
   "slogan": "Where every cup tells a story",
   "description": "Specialty coffee, matcha, pastries and a mobile coffee cart for events in San Sebastian, Kawit, Cavite.",
-  "url": "https://erlbrew.codigital.services/",
+  "url": "https://erlbrewcafe.page/",
   "telephone": "+639273300854",
   "email": "erlbrewcafe@gmail.com",
   "image": [
-    "https://erlbrew.codigital.services/og/erlbrew-cafe-kawit.jpg"
+    "https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"
   ],
-  "logo": "https://erlbrew.codigital.services/og/erlbrew-logo-official.jpg",
+  "logo": "https://erlbrewcafe.page/og/erlbrew-logo-official.jpg",
   "priceRange": "₱₱",
   "currenciesAccepted": "PHP",
   "servesCuisine": ["Coffee", "Matcha", "Pastries", "Sandwiches"],
@@ -263,7 +265,7 @@ Paste this in the `<head>` of the homepage, replacing the existing block. It mat
     "https://www.threads.com/@erlbrewcafe",
     "https://maps.app.goo.gl/y28C4qq5ym1svb9Y7"
   ],
-  "hasMenu": "https://erlbrew.codigital.services/menu",
+  "hasMenu": "https://erlbrewcafe.page/menu",
   "areaServed": [
     {"@type": "City", "name": "Kawit"},
     {"@type": "AdministrativeArea", "name": "Cavite"}
@@ -281,13 +283,13 @@ Keep this on `/events`, alongside the existing `FAQPage` block. It describes the
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://erlbrew.codigital.services/events#service",
+  "@id": "https://erlbrewcafe.page/events#service",
   "name": "Erlbrew mobile coffee cart",
   "serviceType": "Mobile coffee cart for weddings, birthdays and company events",
   "description": "Erlbrew brings a working coffee bar to weddings, birthdays, company gatherings, markets and private parties in Kawit and nearby Cavite. Espresso drinks, matcha, iced coffee and fruit soda are made to order at the venue.",
-  "url": "https://erlbrew.codigital.services/events",
+  "url": "https://erlbrewcafe.page/events",
   "provider": {
-    "@id": "https://erlbrew.codigital.services/#cafe"
+    "@id": "https://erlbrewcafe.page/#cafe"
   },
   "areaServed": [
     {"@type": "City", "name": "Kawit"},
@@ -322,7 +324,7 @@ Do not add prices or availability until they are real. An empty offer is better 
 
 ## 4.3 robots.txt
 
-Deployed at `https://erlbrew.codigital.services/robots.txt`:
+Deployed at `https://erlbrewcafe.page/robots.txt`:
 
 ```txt
 User-agent: *
@@ -336,48 +338,48 @@ Allow: /uploads/
 Allow: /og/
 Allow: /seo-pages.css
 
-Sitemap: https://erlbrew.codigital.services/sitemap.xml
+Sitemap: https://erlbrewcafe.page/sitemap.xml
 ```
 
 ## 4.4 sitemap.xml
 
-Deployed at `https://erlbrew.codigital.services/sitemap.xml`. Update `lastmod` when a page changes materially.
+Deployed at `https://erlbrewcafe.page/sitemap.xml`. Update `lastmod` when a page changes materially.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://erlbrew.codigital.services/</loc>
+    <loc>https://erlbrewcafe.page/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://erlbrew.codigital.services/menu</loc>
+    <loc>https://erlbrewcafe.page/menu</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://erlbrew.codigital.services/events</loc>
+    <loc>https://erlbrewcafe.page/events</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://erlbrew.codigital.services/contact</loc>
+    <loc>https://erlbrewcafe.page/contact</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erlbrew.codigital.services/privacy</loc>
+    <loc>https://erlbrewcafe.page/privacy</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://erlbrew.codigital.services/terms</loc>
+    <loc>https://erlbrewcafe.page/terms</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
@@ -385,7 +387,7 @@ Deployed at `https://erlbrew.codigital.services/sitemap.xml`. Update `lastmod` w
 </urlset>
 ```
 
-If you move to a custom domain, replace every `https://erlbrew.codigital.services` with the new origin and resubmit.
+If you move to a custom domain, replace every `https://erlbrewcafe.page` with the new origin and resubmit.
 
 ## 4.5 Image alt-text examples
 
@@ -424,11 +426,11 @@ Rules:
 | Caching | HTML revalidates; assets cache | Keep HTML `no-cache`; hash or version CSS/JS; set long cache for images and fonts. |
 | Monitoring | Field data, not just lab | Use PageSpeed Insights and Search Console Core Web Vitals; test monthly on a real phone, not only desktop. |
 
-## 4.7 Should you buy a dedicated domain?
+## 4.7 The dedicated domain
 
-**Yes, if it is available and you plan to keep the cafe.** `erlbrew.codigital.services` is a subdomain of an agency domain. It can rank, and it is fine as a launch home, but the brand equity belongs to that subdomain. A custom domain is easier to remember, safer if the agency relationship changes, and looks more established on menus, receipts and event proposals.
+**Done.** The site lives on `https://erlbrewcafe.page` — a dedicated domain, not a subdomain of an agency domain. It is easier to remember, safer if an agency relationship changes, and looks more established on menus, receipts and event proposals.
 
-Buy `erlbrewcafe.com` first. Consider `.ph` or `.com.ph` as a defensive purchase if the price is sensible. Do not buy a keyword-stuffed domain like `bestcafekawit.com`; it dates quickly and looks spammy.
+Keep `erlbrewcafe.page` as the canonical host. If you later move to `erlbrewcafe.com`, treat it as a migration:
 
 **Migration plan, in order:**
 
@@ -437,7 +439,7 @@ Buy `erlbrewcafe.com` first. Consider `.ph` or `.com.ph` as a defensive purchase
 3. Update canonical tags, `og:url`, schema `url`/`@id`, sitemap and robots.txt to the new domain.
 4. Update Google Business Profile website, Facebook, Instagram, Threads, email signature and printed materials.
 5. Verify the new domain in Search Console, submit the new sitemap, then use **Settings → Change of Address** for the old property.
-6. Keep the old subdomain resolving and redirecting for at least 12 months. Do not delete it.
+6. Keep the old domain resolving and redirecting for at least 12 months. Do not delete it.
 
 Express middleware example, placed before the static handler:
 
@@ -445,7 +447,7 @@ Express middleware example, placed before the static handler:
 app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
-  if (req.hostname === 'erlbrew.codigital.services') {
+  if (req.hostname === 'erlbrewcafe.page') {
     return res.redirect(301, `https://erlbrewcafe.com${req.originalUrl}`);
   }
   next();
@@ -454,13 +456,15 @@ app.use((req, res, next) => {
 
 Choose one canonical host (`https://erlbrewcafe.com`, not `www`) and redirect the other. Test with `curl -I` before telling Google anything changed.
 
+> **Note:** `erlbrew.codigital.services` was the previous host. Every canonical tag, `og:url`, schema `url`/`@id`, sitemap entry, robots.txt directive and documentation reference was switched to `https://erlbrewcafe.page` on 14 December 2026, and the API's CORS allow-list now names only that origin. The old host no longer serves the site and is not indexed.
+
 ---
 
 # 5. GOOGLE BUSINESS PROFILE
 
 ## 5.1 Business description — 648 characters (limit 750)
 
-> Erlbrew Cafe is a small specialty coffee shop in San Sebastian, Kawit, Cavite, on Azalea Street at the corner of Advincula Avenue. We serve hot and iced coffee, Spanish lattes, matcha, fruit soda, croffles, croissants and light bites, open daily from 8 AM to 9 PM. The room is calm and unhurried — a good place to meet a friend, read, or take a breath between errands. Our mobile coffee cart travels to weddings, birthdays, corporate gatherings, markets and private parties around Kawit and nearby Cavite. Tell us your date and headcount and we'll help you plan. Walk in, call 0927 330 0854, or see the full menu at erlbrew.codigital.services/menu.
+> Erlbrew Cafe is a small specialty coffee shop in San Sebastian, Kawit, Cavite, on Azalea Street at the corner of Advincula Avenue. We serve hot and iced coffee, Spanish lattes, matcha, fruit soda, croffles, croissants and light bites, open daily from 8 AM to 9 PM. The room is calm and unhurried — a good place to meet a friend, read, or take a breath between errands. Our mobile coffee cart travels to weddings, birthdays, corporate gatherings, markets and private parties around Kawit and nearby Cavite. Tell us your date and headcount and we'll help you plan. Walk in, call 0927 330 0854, or see the full menu at erlbrewcafe.page/menu.
 
 ## 5.2 Categories
 
@@ -504,10 +508,10 @@ Post these from the business account, then upvote the useful ones. Google may al
 > Our regular hours are 8:00 AM to 9:00 PM daily. Holiday hours can change, so check our Facebook or Instagram before you visit, or call 0927 330 0854.
 
 **4. Do you serve matcha and non-coffee drinks?**
-> Yes. We make hot and iced matcha lattes, matcha strawberry, matcha blueberry, chocolate drinks, fruit soda and ice-blended drinks. The full menu is at erlbrew.codigital.services/menu.
+> Yes. We make hot and iced matcha lattes, matcha strawberry, matcha blueberry, chocolate drinks, fruit soda and ice-blended drinks. The full menu is at erlbrewcafe.page/menu.
 
 **5. Can you bring the coffee cart to my wedding?**
-> Yes. Our mobile coffee cart travels to weddings in Kawit and nearby Cavite. Send your date, venue and estimated guest count through erlbrew.codigital.services/events and we'll reply with a quote.
+> Yes. Our mobile coffee cart travels to weddings in Kawit and nearby Cavite. Send your date, venue and estimated guest count through erlbrewcafe.page/events and we'll reply with a quote.
 
 **6. Can you do birthdays and company events?**
 > Yes. We take inquiries for birthdays, company gatherings, markets and private parties. Tell us the date, venue and headcount and we'll suggest a drink menu that fits.
@@ -522,34 +526,34 @@ Post these from the business account, then upvote the useful ones. Google may al
 > Tell us before you order. We'll check the ingredients and preparation with you at the counter so you can decide what fits.
 
 **10. How do I see the menu and prices?**
-> The full menu with prices is at erlbrew.codigital.services/menu. We keep it updated with the drinks and pastries we're serving.
+> The full menu with prices is at erlbrewcafe.page/menu. We keep it updated with the drinks and pastries we're serving.
 
 ## 5.5 Five Google Posts
 
 Post one per week. Use a real photo, not a stock image. Add the "Learn more" button and link to the page shown.
 
 **Post 1 — Spanish Latte**
-> Espresso, milk and a little sweetness, served hot or over ice. The Spanish Latte is one of the drinks we make most often at the counter. Open daily, 8 AM–9 PM in San Sebastian, Kawit. See the full menu: erlbrew.codigital.services/menu
+> Espresso, milk and a little sweetness, served hot or over ice. The Spanish Latte is one of the drinks we make most often at the counter. Open daily, 8 AM–9 PM in San Sebastian, Kawit. See the full menu: erlbrewcafe.page/menu
 >
 > Button: Learn more → `/menu`
 
 **Post 2 — Coffee cart for celebrations**
-> A wedding, a birthday, a company lunch — the cart works because the coffee is made in front of your guests. Tell us your date, venue and headcount, and we'll help you choose a short menu. Serving Kawit and nearby Cavite. Details: erlbrew.codigital.services/events
+> A wedding, a birthday, a company lunch — the cart works because the coffee is made in front of your guests. Tell us your date, venue and headcount, and we'll help you choose a short menu. Serving Kawit and nearby Cavite. Details: erlbrewcafe.page/events
 >
 > Button: Learn more → `/events`
 
 **Post 3 — The quiet corner**
-> Some people come for the coffee. Some come for twenty quiet minutes. Both are welcome. We're on Azalea Street corner Advincula Avenue, San Sebastian, Kawit, open daily 8 AM–9 PM. Menu: erlbrew.codigital.services/menu
+> Some people come for the coffee. Some come for twenty quiet minutes. Both are welcome. We're on Azalea Street corner Advincula Avenue, San Sebastian, Kawit, open daily 8 AM–9 PM. Menu: erlbrewcafe.page/menu
 >
 > Button: Learn more → `/contact`
 
 **Post 4 — Matcha, hot or iced**
-> Matcha works hot and over ice. If you like it cold, the matcha strawberry and matcha blueberry are on the menu now. Open daily, 8 AM–9 PM. See the full list: erlbrew.codigital.services/menu
+> Matcha works hot and over ice. If you like it cold, the matcha strawberry and matcha blueberry are on the menu now. Open daily, 8 AM–9 PM. See the full list: erlbrewcafe.page/menu
 >
 > Button: Learn more → `/menu`
 
 **Post 5 — Croffles**
-> A croffle is a small enough reason to stop. Ours come with strawberry cream, Biscoff, s'mores, chocolate Oreo or banana caramel. Pair one with a Spanish Latte and call it a good afternoon. Open daily, 8 AM–9 PM in Kawit. Menu: erlbrew.codigital.services/menu
+> A croffle is a small enough reason to stop. Ours come with strawberry cream, Biscoff, s'mores, chocolate Oreo or banana caramel. Pair one with a Spanish Latte and call it a good afternoon. Open daily, 8 AM–9 PM in Kawit. Menu: erlbrewcafe.page/menu
 >
 > Button: Learn more → `/menu`
 
@@ -589,7 +593,7 @@ Keep the public reply to three or four sentences. Never include order details, h
 | Address | Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit, Cavite 4104 |
 | Phone | +63 927 330 0854 |
 | Hours | Daily, 8:00 AM–9:00 PM |
-| Website | https://erlbrew.codigital.services/ |
+| Website | https://erlbrewcafe.page/ |
 | CTA button | **Send Message** (primary). Use **Call Now** as the secondary action if the Page layout allows it. |
 | Button text alternatives | `Send Message`, `Call Now`, `Learn More` — choose one, not all three. |
 
@@ -619,34 +623,34 @@ Eligibility rules change. The Page usually needs to be published and complete, a
 Every caption includes the location, hours and menu link. Swap the photo; keep the words.
 
 **1 — Hello from the cafe**
-> We're Erlbrew Cafe, on Azalea Street corner Advincula Avenue in San Sebastian, Kawit. Hot coffee, iced coffee, matcha and croffles, made at the counter. Open daily, 8 AM–9 PM. If you haven't found us yet, the menu is here: https://erlbrew.codigital.services/menu
+> We're Erlbrew Cafe, on Azalea Street corner Advincula Avenue in San Sebastian, Kawit. Hot coffee, iced coffee, matcha and croffles, made at the counter. Open daily, 8 AM–9 PM. If you haven't found us yet, the menu is here: https://erlbrewcafe.page/menu
 
 **2 — Spanish Latte**
-> The Spanish Latte: espresso, milk and a little sweetness. Good hot in the morning, good over ice in the afternoon. We're in San Sebastian, Kawit, open daily 8 AM–9 PM. Full menu: https://erlbrew.codigital.services/menu
+> The Spanish Latte: espresso, milk and a little sweetness. Good hot in the morning, good over ice in the afternoon. We're in San Sebastian, Kawit, open daily 8 AM–9 PM. Full menu: https://erlbrewcafe.page/menu
 
 **3 — Matcha**
-> Matcha, whisked to order. Hot when the rain is loud, iced when the day is warm. We're on Azalea St. corner Advincula Ave., Kawit, open daily 8 AM–9 PM. See the matcha list: https://erlbrew.codigital.services/menu
+> Matcha, whisked to order. Hot when the rain is loud, iced when the day is warm. We're on Azalea St. corner Advincula Ave., Kawit, open daily 8 AM–9 PM. See the matcha list: https://erlbrewcafe.page/menu
 
 **4 — Croffles**
-> A croffle and a coffee is a perfectly good reason to leave the house. Strawberry cream, Biscoff, s'mores, chocolate Oreo, banana caramel — pick one. San Sebastian, Kawit. Open daily, 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu
+> A croffle and a coffee is a perfectly good reason to leave the house. Strawberry cream, Biscoff, s'mores, chocolate Oreo, banana caramel — pick one. San Sebastian, Kawit. Open daily, 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu
 
 **5 — Coffee cart**
-> Planning a wedding, birthday or company gathering? Our mobile coffee cart brings the bar to your venue and makes the drinks in front of your guests. Kawit and nearby Cavite. Tell us your date: https://erlbrew.codigital.services/events — cafe open daily, 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu
+> Planning a wedding, birthday or company gathering? Our mobile coffee cart brings the bar to your venue and makes the drinks in front of your guests. Kawit and nearby Cavite. Tell us your date: https://erlbrewcafe.page/events — cafe open daily, 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu
 
 **6 — A quiet hour**
-> Some visits are for catching up. Some are for sitting by the window with a book and one long cup. We're in San Sebastian, Kawit, open daily 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu
+> Some visits are for catching up. Some are for sitting by the window with a book and one long cup. We're in San Sebastian, Kawit, open daily 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu
 
 **7 — Birthdays**
-> A birthday coffee cart is a simple thing: good drinks, a line of guests, and a reason to stay and talk. We take cart inquiries for birthdays around Kawit and Cavite. Details: https://erlbrew.codigital.services/events — cafe open daily, 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu
+> A birthday coffee cart is a simple thing: good drinks, a line of guests, and a reason to stay and talk. We take cart inquiries for birthdays around Kawit and Cavite. Details: https://erlbrewcafe.page/events — cafe open daily, 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu
 
 **8 — Behind the counter**
-> Every espresso is pulled when you order it. That's the whole trick. Come watch the machine work at Azalea St. corner Advincula Ave., San Sebastian, Kawit. Open daily, 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu
+> Every espresso is pulled when you order it. That's the whole trick. Come watch the machine work at Azalea St. corner Advincula Ave., San Sebastian, Kawit. Open daily, 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu
 
 **9 — Weekend hours**
-> Saturday or Sunday, the door opens at 8 and the last cup is at 9. No rush, no reservation needed for a small group. San Sebastian, Kawit. Menu: https://erlbrew.codigital.services/menu
+> Saturday or Sunday, the door opens at 8 and the last cup is at 9. No rush, no reservation needed for a small group. San Sebastian, Kawit. Menu: https://erlbrewcafe.page/menu
 
 **10 — Directions**
-> The pin takes you to the door: https://maps.app.goo.gl/y28C4qq5ym1svb9Y7. We're at Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit. Open daily 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu
+> The pin takes you to the door: https://maps.app.goo.gl/y28C4qq5ym1svb9Y7. We're at Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit. Open daily 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu
 
 ---
 
@@ -659,7 +663,7 @@ Every caption includes the location, hours and menu link. Swap the photo; keep t
 | Name field | **Erlbrew Cafe \| Kawit** | 20 characters. The name field is searchable; keep the city here. |
 | Username | **@erlbrewcafe** | Already in use. |
 | Bio | See below | 137 characters, under the 150 limit. |
-| Link | `https://erlbrew.codigital.services/` | Homepage gives access to menu, events and contact. If menu traffic is the priority, use `/menu`. |
+| Link | `https://erlbrewcafe.page/` | Homepage gives access to menu, events and contact. If menu traffic is the priority, use `/menu`. |
 
 **Bio — 137 characters:**
 
@@ -773,35 +777,35 @@ Five short posts for **@erlbrewcafe**. Conversational, no hard sell, one or two 
 | Date | Platform | Type | Topic | Caption | Hashtags |
 |---|---|---|---|---|---|
 | Tue 15 Dec | Instagram | Reel | Welcome to Erlbrew | Coffee, matcha and a quiet corner in San Sebastian, Kawit. Open daily 8 AM–9 PM. Menu link in bio. | #erlbrewcafe #kawitcafe #cavitecoffee |
-| Wed 16 Dec | Facebook | Photo | Menu launch | The full menu is on the website now: coffee, matcha, croffles and pastries with prices. Kawit, open daily 8 AM–9 PM. https://erlbrew.codigital.services/menu | #ErlbrewCafe #KawitCafe #CaviteCoffee |
+| Wed 16 Dec | Facebook | Photo | Menu launch | The full menu is on the website now: coffee, matcha, croffles and pastries with prices. Kawit, open daily 8 AM–9 PM. https://erlbrewcafe.page/menu | #ErlbrewCafe #KawitCafe #CaviteCoffee |
 | Thu 17 Dec | Threads | Text | What's your usual? | Tell us your usual order. We're collecting a very serious list. | #erlbrewcafe #kawit |
-| Fri 18 Dec | Google Business | Photo | Seasonal pairing | A Spanish Latte and a Biscoff Croffle. A good December pair, no discount needed. Open daily 8 AM–9 PM in Kawit. See the menu: erlbrew.codigital.services/menu | #ErlbrewCafe #SpanishLatte #KawitCafe |
+| Fri 18 Dec | Google Business | Photo | Seasonal pairing | A Spanish Latte and a Biscoff Croffle. A good December pair, no discount needed. Open daily 8 AM–9 PM in Kawit. See the menu: erlbrewcafe.page/menu | #ErlbrewCafe #SpanishLatte #KawitCafe |
 | Sat 19 Dec | Instagram | Carousel | Hot vs iced | Same drink, two moods. Swipe for the hot and iced versions of the Spanish Latte. Kawit, daily 8 AM–9 PM. Menu link in bio. | #erlbrewcafe #kawitcoffee #icedlatte |
-| Sun 20 Dec | Facebook | Photo | Sunday in Kawit | The door opens at 8, the last cup is at 9. Come sit for a while. San Sebastian, Kawit. Menu: https://erlbrew.codigital.services/menu | #ErlbrewCafe #KawitCafe #SundayCoffee |
+| Sun 20 Dec | Facebook | Photo | Sunday in Kawit | The door opens at 8, the last cup is at 9. Come sit for a while. San Sebastian, Kawit. Menu: https://erlbrewcafe.page/menu | #ErlbrewCafe #KawitCafe #SundayCoffee |
 | Mon 21 Dec | Instagram | Story | Coffee or matcha? | Poll: coffee or matcha? Tap one. We're open until 9 tonight. | #erlbrewcafe #matcha #coffee |
 | Tue 22 Dec | Instagram | Reel | Croffle close-up | Strawberry cream, chocolate drizzle, a little mess. That's the point. Kawit, daily 8 AM–9 PM. Menu link in bio. | #croffles #kawitcafe #erlbrewcafe |
-| Wed 23 Dec | Facebook | Photo | Coffee cart at celebrations | Weddings, birthdays, company gatherings. The cart comes to you. Kawit and nearby Cavite. Ask about your date: https://erlbrew.codigital.services/events | #WeddingCoffeeCart #Kawit #ErlbrewCafe |
+| Wed 23 Dec | Facebook | Photo | Coffee cart at celebrations | Weddings, birthdays, company gatherings. The cart comes to you. Kawit and nearby Cavite. Ask about your date: https://erlbrewcafe.page/events | #WeddingCoffeeCart #Kawit #ErlbrewCafe |
 | Thu 24 Dec | Threads | Text | Christmas Eve | Regular hours today: 8 AM–9 PM. If that changes, we'll post it here first. | #erlbrewcafe #kawit |
 | Fri 25 Dec | Instagram | Story | Merry Christmas | Merry Christmas from all of us in Kawit. We're here until 9 tonight. | #erlbrewcafe #kawitcafe |
-| Sat 26 Dec | Facebook | Photo | Behind the counter | Every espresso is pulled when you order it. That's the whole trick. San Sebastian, Kawit, open daily 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu | #ErlbrewCafe #KawitCafe #Espresso |
+| Sat 26 Dec | Facebook | Photo | Behind the counter | Every espresso is pulled when you order it. That's the whole trick. San Sebastian, Kawit, open daily 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu | #ErlbrewCafe #KawitCafe #Espresso |
 | Sun 27 Dec | Instagram | Carousel | How to order | Walk in, order at the counter, find a seat. Bringing a group? Call ahead. Planning an event? The cart page has the details. Kawit, daily 8 AM–9 PM. | #erlbrewcafe #kawitcafe #cavitecoffee |
 | Mon 28 Dec | Threads | Text | The quiet corner | The table by the wall is for one drink and one long pause. We saved it for you. | #erlbrewcafe #kawit |
-| Tue 29 Dec | Google Business | Update | Book the cart for 2027 | Planning a 2027 wedding or birthday? Our mobile coffee cart serves Kawit and nearby Cavite. Send your date, venue and headcount: erlbrew.codigital.services/events | #ErlbrewCafe #CoffeeCart #Kawit |
+| Tue 29 Dec | Google Business | Update | Book the cart for 2027 | Planning a 2027 wedding or birthday? Our mobile coffee cart serves Kawit and nearby Cavite. Send your date, venue and headcount: erlbrewcafe.page/events | #ErlbrewCafe #CoffeeCart #Kawit |
 | Wed 30 Dec | Instagram | Reel | Matcha strawberry | Pink at the bottom, green on top. The matcha strawberry is on the menu. Kawit, daily 8 AM–9 PM. Menu link in bio. | #matchalatte #kawitcafe #erlbrewcafe |
 | Thu 31 Dec | Instagram | Story | Last cup of 2026 | Last cup of the year. We're open until 9 tonight. Thank you for finding us in Kawit. | #erlbrewcafe #kawitcafe #2026 |
-| Fri 1 Jan | Facebook | Photo | Happy New Year | Happy New Year from Erlbrew Cafe. We're open today, 8 AM–9 PM, on Azalea St. corner Advincula Ave., Kawit. Menu: https://erlbrew.codigital.services/menu | #ErlbrewCafe #KawitCafe #NewYear |
+| Fri 1 Jan | Facebook | Photo | Happy New Year | Happy New Year from Erlbrew Cafe. We're open today, 8 AM–9 PM, on Azalea St. corner Advincula Ave., Kawit. Menu: https://erlbrewcafe.page/menu | #ErlbrewCafe #KawitCafe #NewYear |
 | Sat 2 Jan | Instagram | Carousel | December frames | A few frames from the month: the counter, the cups, the people who stayed. Kawit, daily 8 AM–9 PM. Menu link in bio. | #erlbrewcafe #kawitcafe #cafevibes |
 | Sun 3 Jan | Threads | Text | 2027 orders | What are you drinking in 2027? We're taking notes. | #erlbrewcafe #kawit |
-| Mon 4 Jan | Google Business | Photo | Croffles | Strawberry cream, Biscoff, s'mores, chocolate Oreo, banana caramel. Pick a croffle, add a coffee. Open daily 8 AM–9 PM in Kawit. Menu: erlbrew.codigital.services/menu | #ErlbrewCafe #Croffles #KawitCafe |
+| Mon 4 Jan | Google Business | Photo | Croffles | Strawberry cream, Biscoff, s'mores, chocolate Oreo, banana caramel. Pick a croffle, add a coffee. Open daily 8 AM–9 PM in Kawit. Menu: erlbrewcafe.page/menu | #ErlbrewCafe #Croffles #KawitCafe |
 | Tue 5 Jan | Instagram | Reel | Iced Spanish Latte | The iced Spanish Latte, made in front of you. Kawit, daily 8 AM–9 PM. Menu link in bio. | #spanishlatte #kawitcoffee #erlbrewcafe |
-| Wed 6 Jan | Facebook | Photo | Event inquiry | A coffee cart makes the room feel looked after. Tell us your date, venue and headcount: https://erlbrew.codigital.services/events. Cafe open daily 8 AM–9 PM in Kawit. | #CoffeeCart #Kawit #ErlbrewCafe |
+| Wed 6 Jan | Facebook | Photo | Event inquiry | A coffee cart makes the room feel looked after. Tell us your date, venue and headcount: https://erlbrewcafe.page/events. Cafe open daily 8 AM–9 PM in Kawit. | #CoffeeCart #Kawit #ErlbrewCafe |
 | Thu 7 Jan | Instagram | Story | Cart Q&A | Question sticker: what do you want to know about the coffee cart? Ask us. | #erlbrewcafe #kawitcafe |
 | Fri 8 Jan | Instagram | Carousel | Menu 101: hot coffee | 8 oz or 12 oz. Americano from ₱69, Spanish Latte from ₱109. The full list is at the link in bio. Kawit, daily 8 AM–9 PM. | #erlbrewcafe #kawitcafe #coffeemenu |
-| Sat 9 Jan | Facebook | Photo | Customer feature | Some orders become traditions. The iced Spanish Latte and a Biscoff croffle, again. If this is you, say hi next time. Kawit, daily 8 AM–9 PM. Menu: https://erlbrew.codigital.services/menu | #ErlbrewCafe #KawitCafe #Regulars |
+| Sat 9 Jan | Facebook | Photo | Customer feature | Some orders become traditions. The iced Spanish Latte and a Biscoff croffle, again. If this is you, say hi next time. Kawit, daily 8 AM–9 PM. Menu: https://erlbrewcafe.page/menu | #ErlbrewCafe #KawitCafe #Regulars |
 | Sun 10 Jan | Threads | Text | Sunday plan | Sunday plan: coffee, a croffle, no big decisions. Open 8–9 in San Sebastian, Kawit. | #erlbrewcafe #kawitcafe |
 | Mon 11 Jan | Google Business | Update | Review ask | If we made your day a little better, a short Google review helps other people in Kawit find us. Thank you. | #ErlbrewCafe #KawitCafe |
 | Tue 12 Jan | Instagram | Reel | Closing routine | The last cups, the chairs up, the quiet after a busy day. Open daily from 8 AM in Kawit. Menu link in bio. | #erlbrewcafe #kawitcafe #behindthescenes |
-| Wed 13 Jan | Facebook | Photo | Visit us | Azalea St. corner Advincula Ave., San Sebastian, Kawit. Open daily 8 AM–9 PM. The menu is here: https://erlbrew.codigital.services/menu | #ErlbrewCafe #KawitCafe #CaviteCoffee |
+| Wed 13 Jan | Facebook | Photo | Visit us | Azalea St. corner Advincula Ave., San Sebastian, Kawit. Open daily 8 AM–9 PM. The menu is here: https://erlbrewcafe.page/menu | #ErlbrewCafe #KawitCafe #CaviteCoffee |
 
 **Content mix check:** 5 Reels, 4 carousels, 8 Facebook photos, 4 Stories, 4 Google Business posts and 5 Threads text posts. Menu items appear throughout the month; events appear five times; behind-the-scenes twice; seasonal and holiday content six times. The seasonal pairing on 18 December is a feature, not a discount — confirm any real offer before posting it.
 
@@ -811,17 +815,17 @@ Five short posts for **@erlbrewcafe**. Conversational, no hard sell, one or two 
 
 ## 10.1 Google Search Console
 
-1. Go to Search Console → Add property → **Domain** → enter `erlbrew.codigital.services`.
+1. Go to Search Console → Add property → **Domain** → enter `erlbrewcafe.page`.
 2. Add the DNS TXT record in Cloudflare (or the current DNS host). Wait for verification.
-3. Add a second **URL-prefix** property for `https://erlbrew.codigital.services/` if you want page-level reports immediately.
-4. Submit `https://erlbrew.codigital.services/sitemap.xml`.
+3. Add a second **URL-prefix** property for `https://erlbrewcafe.page/` if you want page-level reports immediately.
+4. Submit `https://erlbrewcafe.page/sitemap.xml`.
 5. Use **URL Inspection** on `/`, `/menu`, `/events`, `/contact` and click **Request indexing** for each.
 6. Check **Pages** for excluded URLs, **Core Web Vitals** for mobile, and **Enhancements** for Local business, Breadcrumbs and FAQ.
 7. Turn on email alerts. Review the **Queries** report weekly.
 
 ## 10.2 Google Analytics 4
 
-1. Create a GA4 property and a web data stream for `https://erlbrew.codigital.services`.
+1. Create a GA4 property and a web data stream for `https://erlbrewcafe.page`.
 2. Copy the Measurement ID (`G-XXXXXXXXXX`). Do not guess it.
 3. Add the consent-aware snippet below in the `<head>` of every page, before other scripts.
 4. Update the cookie banner. The current banner says the site uses no analytics; that will be false once GA4 is live.

@@ -29,10 +29,8 @@ CREATE TABLE IF NOT EXISTS business_hours (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO business_hours (id, day_label, hours_text, is_highlighted, sort_order) VALUES
-(1, 'Monday – Friday', '7:00 AM – 8:00 PM', 0, 1),
-(2, 'Saturday',       '7:00 AM – 9:00 PM', 0, 2),
-(3, 'Sunday',         '8:00 AM – 7:00 PM', 0, 3),
-(4, 'Holidays',       'Check our socials',  1, 4);
+(1, 'Monday – Sunday', '8:00 AM – 9:00 PM', 0, 1),
+(2, 'Holidays',        'Check our socials', 1, 2);
 
 CREATE TABLE IF NOT EXISTS about_photo (
   id INT UNSIGNED NOT NULL PRIMARY KEY DEFAULT 1,

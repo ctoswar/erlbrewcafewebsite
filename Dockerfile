@@ -23,6 +23,28 @@ COPY *.html ./
 # Build Tailwind CSS into public/tailwind.css
 RUN cd server && chmod +x node_modules/.bin/tailwindcss && npm run build:css
 
+# ── Static-site builder ────────────────────────────────────────────────────
+FROM node:20-bookworm-slim AS frontend-builder
+
+WORKDIR /build
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY src ./src
+COPY vite.config.js ./
+COPY scripts/optimize-images.js ./scripts/
+COPY server/public ./server/public
+COPY server/uploads ./server/uploads
+
+RUN npm run build
+
+# ── Static-site runtime ────────────────────────────────────────────────────
+FROM caddy:2-alpine AS frontend-site
+
+COPY --from=frontend-builder /build/dist /srv
+COPY Caddyfile /etc/caddy/Caddyfile
+
 # ── Runtime stage ──────────────────────────────────────────────────────────
 FROM node:20-bookworm-slim
 

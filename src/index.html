@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Specialty coffee, matcha, croffles and pastries in Kawit, Cavite. Open daily 8 AM–9 PM. Find us on Azalea St. or ask about our coffee cart."/>
+<meta name="theme-color" content="#000000"/>
+<link rel="canonical" href="https://erlbrewcafe.page/"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Erlbrew Cafe"/>
+<meta property="og:title" content="Erlbrew Cafe | Coffee, Matcha &amp; Events in Kawit"/>
+<meta property="og:description" content="Specialty coffee, matcha, croffles and pastries in Kawit, Cavite. Open daily 8 AM–9 PM. Find us on Azalea St. or ask about our coffee cart."/>
+<meta property="og:url" content="https://erlbrewcafe.page/"/>
+<meta property="og:image" content="https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Erlbrew Cafe in Kawit, Cavite — where every cup tells a story"/>
+<meta property="og:locale" content="en_PH"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Erlbrew Cafe | Coffee, Matcha &amp; Events in Kawit"/>
+<meta name="twitter:description" content="Specialty coffee, matcha, croffles and pastries in Kawit, Cavite. Open daily 8 AM–9 PM."/>
+<meta name="twitter:image" content="https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "@id": "https://erlbrewcafe.page/#cafe",
+  "name": "Erlbrew Cafe",
+  "alternateName": "Erlbrew Café",
+  "slogan": "Where every cup tells a story",
+  "description": "Specialty coffee, matcha, pastries and a mobile coffee cart for events in San Sebastian, Kawit, Cavite.",
+  "url": "https://erlbrewcafe.page/",
+  "telephone": "+639273300854",
+  "email": "erlbrewcafe@gmail.com",
+  "image": ["https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"],
+  "logo": "https://erlbrewcafe.page/og/erlbrew-logo-official.jpg",
+  "priceRange": "₱₱",
+  "currenciesAccepted": "PHP",
+  "servesCuisine": ["Coffee", "Matcha", "Pastries", "Sandwiches"],
+  "foundingDate": "2026",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian",
+    "addressLocality": "Kawit",
+    "addressRegion": "Cavite",
+    "postalCode": "4104",
+    "addressCountry": "PH"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": 14.4102928, "longitude": 120.9010351},
+  "hasMap": "https://maps.app.goo.gl/y28C4qq5ym1svb9Y7",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "08:00",
+    "closes": "21:00"
+  }],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61590518994157",
+    "https://instagram.com/erlbrewcafe",
+    "https://www.threads.com/@erlbrewcafe",
+    "https://maps.app.goo.gl/y28C4qq5ym1svb9Y7"
+  ],
+  "hasMenu": "https://erlbrewcafe.page/menu",
+  "areaServed": [
+    {"@type": "City", "name": "Kawit"},
+    {"@type": "AdministrativeArea", "name": "Cavite"}
+  ]
+}
+</script>
+<title>Erlbrew Cafe | Coffee, Matcha &amp; Events in Kawit</title>
+<link rel="icon" type="image/jpeg" href="/uploads/about-467a615191f3.jpg"/>
+<link rel="preload" as="image" href="/assets/moon-poster.webp" media="(min-width: 768px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/assets/moon-poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high"/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-400-normal.woff2" crossorigin/>
+<style>
+  html,body{margin:0;background:#000;color:#F4EFE6}
+  #hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+  #hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #hero-title{position:relative;z-index:2;opacity:1}
+</style>
+<link rel="stylesheet" href="/site.css" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="/site.css"/></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ── Scroll progress ── -->
+<div id="scroll-progress"></div>
+
+<!-- ── Film grain + vignette ── -->
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- ── Custom cursor ── -->
+<div id="cur-dot" aria-hidden="true"></div>
+
+<!-- ── Gallery lightbox ── -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" inert>
+  <div class="lb-stage">
+    <button class="lb-close" id="lb-close" aria-label="Close">✕ Close</button>
+    <div id="lb-content"></div>
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  NAV                                         ║
+     ╚══════════════════════════════════════════════╝ -->
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 py-5">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+
+    <a href="#hero" id="nav-logo" class="group flex items-end gap-2.5 no-underline">
+      <span id="logo-text" class="font-display text-2xl font-normal leading-none tracking-tight transition-colors duration-300">Erlbrew</span>
+      <span class="font-jp text-[10px] text-gold tracking-[.25em] leading-none mb-0.5">カフェ</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-10" aria-label="Primary">
+      <a href="#about"   class="nav-lnk font-sans text-[12px] font-medium tracking-[.1em] uppercase transition-colors duration-300 no-underline">About</a>
+      <a href="/menu"    class="nav-lnk font-sans text-[12px] font-medium tracking-[.1em] uppercase transition-colors duration-300 no-underline">Menu</a>
+      <a href="#gallery" class="nav-lnk font-sans text-[12px] font-medium tracking-[.1em] uppercase transition-colors duration-300 no-underline">Gallery</a>
+      <a href="/events"  class="nav-lnk font-sans text-[12px] font-medium tracking-[.1em] uppercase transition-colors duration-300 no-underline">Coffee Cart</a>
+      <a href="/contact" class="nav-lnk font-sans text-[12px] font-medium tracking-[.1em] uppercase transition-colors duration-300 no-underline">Visit</a>
+      <a href="/contact" id="nav-cta" class="nav-cta font-sans text-[11px] font-medium tracking-[.1em] uppercase py-2.5 px-5 border transition-colors duration-300 no-underline">Find us</a>
+    </nav>
+
+    <button id="menu-btn" class="md:hidden flex flex-col gap-[5px] p-2 -mr-2 cursor-pointer bg-none border-none" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span id="h1" class="ham-line block w-[22px] h-px transition-all duration-300"></span>
+      <span id="h2" class="ham-line block w-[22px] h-px transition-all duration-300"></span>
+      <span id="h3" class="ham-line block w-[14px] h-px transition-all duration-300"></span>
+    </button>
+  </div>
+</header>
+
+<div id="overlay" class="fixed inset-0 bg-ink/60 z-40"></div>
+<div id="drawer" role="dialog" aria-modal="true" aria-label="Site menu" class="fixed top-0 right-0 h-full w-72 bg-cream z-50 flex flex-col px-8 py-10 gap-7" inert>
+  <button id="close-btn" class="self-end font-sans text-sm text-ink-40 hover:text-ink transition-colors bg-none border-none cursor-pointer mb-2">✕ Close</button>
+  <a href="#about"   class="mob-lnk font-display text-3xl font-light text-ink hover:text-sage transition-colors no-underline">About</a>
+  <a href="/menu"    class="mob-lnk font-display text-3xl font-light text-ink hover:text-sage transition-colors no-underline">Menu</a>
+  <a href="#gallery" class="mob-lnk font-display text-3xl font-light text-ink hover:text-sage transition-colors no-underline">Gallery</a>
+  <a href="/events"  class="mob-lnk font-display text-3xl font-light text-ink hover:text-sage transition-colors no-underline">Coffee Cart</a>
+  <a href="/contact" class="mob-lnk font-display text-3xl font-light text-ink hover:text-sage transition-colors no-underline">Visit</a>
+  <div class="mt-auto pt-8 border-t border-ink-15">
+    <p class="font-sans text-[11px] text-ink-40 tracking-widest uppercase mb-4">Follow us</p>
+    <div class="flex gap-5">
+      <a href="https://instagram.com/erlbrewcafe" target="_blank" rel="noopener" class="font-sans text-xs text-ink-40 hover:text-ink transition-colors no-underline">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61590518994157" target="_blank" rel="noopener" class="font-sans text-xs text-ink-40 hover:text-ink transition-colors no-underline">Facebook</a>
+      <a href="https://www.threads.com/@erlbrewcafe" target="_blank" rel="noopener" class="font-sans text-xs text-ink-40 hover:text-ink transition-colors no-underline">Threads</a>
+    </div>
+  </div>
+</div>
+
+
+<main id="main" tabindex="-1">
+<!-- ╔══════════════════════════════════════════════╗
+     ║  HERO                                        ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+
+
+  <!-- Three.js hero: black night — moon, sakura branch, drifting petals -->
+  <picture class="hero-poster" aria-hidden="true">
+    <source media="(max-width: 767px)" srcset="/assets/moon-poster-mobile.webp" type="image/webp"/>
+    <img id="hero-poster" src="/assets/moon-poster.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt=""/>
+  </picture>
+  <canvas id="hero-webgl" aria-hidden="true"></canvas>
+
+  <!-- Vertical JP text — signature element, right side -->
+  <div class="absolute right-0 top-0 bottom-0 w-16 hidden lg:flex flex-col items-center justify-center gap-0 select-none pointer-events-none border-l border-paper/5 parallax-el" data-depth="26" aria-hidden="true">
+    <span class="font-jp text-[11px] tracking-[.5em] text-paper/20" style="writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.4em">コーヒーと静寂のある場所</span>
+  </div>
+
+  <!-- Gold left accent line -->
+  <div class="absolute left-0 top-24 bottom-24 w-px bg-gold/15 hidden xl:block parallax-el" data-depth="8"></div>
+
+  <div class="max-w-6xl mx-auto px-6 w-full pt-24 pb-32 relative z-10">
+    <div id="hero-content" class="max-w-3xl">
+
+      <!-- Eyebrow -->
+      <div class="reveal flex items-center gap-4 mb-10">
+        <span class="sec-label">Since 2026</span>
+        <span class="w-8 h-px bg-gold/40 block"></span>
+        <span class="sec-label">San Sebastian</span>
+      </div>
+
+      <!-- Main headline — Cormorant Garamond big display -->
+      <h1 id="hero-title" class="font-display font-light text-paper leading-[.95] tracking-tight mb-6" style="font-size:clamp(4rem,10vw,8rem)">
+        <span class="block font-sans font-medium uppercase text-gold/80 mb-6" style="font-size:10px;letter-spacing:.28em;line-height:1.8">Specialty coffee &amp; matcha · Kawit, Cavite</span>
+        <span class="hero-word"><span>Coffee,</span></span><br/>
+        <em class="text-gold font-light hero-word"><span>stilled.</span></em>
+      </h1>
+
+      <!-- JP subtitle -->
+      <p class="reveal font-jp text-paper/30 tracking-[.3em] text-sm mb-8" style="transition-delay:.18s">
+        珈琲と静寂の空間
+      </p>
+
+      <!-- Gold rule -->
+      <div class="reveal w-16 h-px bg-gold/50 mb-8" style="transition-delay:.22s"></div>
+
+      <!-- Desc -->
+      <p class="reveal font-sans text-[15px] text-paper/55 leading-[1.8] max-w-md mb-12 font-light" style="transition-delay:.3s">
+        Specialty coffee and matcha in the birthplace of Philippine independence. Slow down. Order something beautiful.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal flex flex-wrap gap-4" style="transition-delay:.38s">
+        <a href="/menu" class="btn-dark">
+          Explore menu
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="/contact" class="btn-ghost">Find us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator hidden md:flex">
+    <span class="font-sans text-[9px] tracking-[.3em] uppercase text-paper/30">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  FEATURE BAND                                ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="bg-paper-deep py-7 border-y border-ink-15 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-ink-15">
+      <div class="px-6 py-2 text-center first:pl-0 last:pr-0">
+        <p class="font-jp text-[10px] tracking-[.25em] text-gold/70 uppercase mb-1">珈琲</p>
+        <p class="font-display text-base font-medium text-ink">Hot Coffee</p>
+      </div>
+      <div class="px-6 py-2 text-center">
+        <p class="font-jp text-[10px] tracking-[.25em] text-gold/70 uppercase mb-1">アイス</p>
+        <p class="font-display text-base font-medium text-ink">Iced Coffee</p>
+      </div>
+      <div class="px-6 py-2 text-center">
+        <p class="font-jp text-[10px] tracking-[.25em] text-gold/70 uppercase mb-1">抹茶</p>
+        <p class="font-display text-base font-medium text-ink">Matcha &amp; More</p>
+      </div>
+      <div class="px-6 py-2 text-center last:pr-0">
+        <p class="font-jp text-[10px] tracking-[.25em] text-gold/70 uppercase mb-1">ペストリー</p>
+        <p class="font-display text-base font-medium text-ink">Pastries</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  SEASONAL FEATURE                             ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="seasonal" class="py-16 bg-cream">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal seasonal-head">
+      <p class="sec-label mb-2">Seasonal</p>
+      <h2 class="mask-reveal font-display text-4xl font-light text-ink leading-none tracking-tight"><span class="mask-inner">This season's highlights</span></h2>
+      <div class="seasonal-head-rule"></div>
+      <p class="font-sans text-[13px] text-ink-40 leading-relaxed font-light">Limited-time drinks and pastries — highlighted here for the season.</p>
+    </div>
+
+    <div id="seasonal-container" class="reveal">
+      <div class="text-ink/40 text-center py-10">Loading seasonal items…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  ABOUT                                       ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="about" class="py-28 bg-paper relative overflow-hidden">
+
+  <!-- Large watermark kanji, right -->
+  <div class="absolute -right-6 top-0 bottom-0 flex items-center pointer-events-none select-none" aria-hidden="true">
+    <span class="font-jp font-bold text-[220px] leading-none text-ink-06" style="writing-mode:vertical-rl">醸</span>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid lg:grid-cols-[1fr_44px_1fr] gap-0 items-center">
+
+      <!-- Left: Image placeholder -->
+      <div class="reveal-l lg:pr-16 mb-16 lg:mb-0">
+        <div class="relative">
+          <!-- Main placeholder -->
+          <div id="about-photo-wrap" class="aspect-[4/5] bg-paper-deep border border-ink-15 flex items-center justify-center relative overflow-hidden">
+            <!-- SVG placeholder art (hidden when API photo loads) -->
+            <svg id="about-photo-svg" viewBox="0 0 400 500" class="w-full h-full absolute inset-0" aria-hidden="true">
+              <!-- Paper texture suggestion -->
+              <rect width="400" height="500" fill="#EBE4D8"/>
+              <!-- Abstract coffee ring / brushstroke -->
+              <ellipse cx="220" cy="280" rx="120" ry="118" fill="none" stroke="rgba(24,23,20,0.06)" stroke-width="1.5"/>
+              <ellipse cx="220" cy="280" rx="90" ry="88" fill="none" stroke="rgba(24,23,20,0.05)" stroke-width="1"/>
+              <!-- Kanji center -->
+              <text x="220" y="295" text-anchor="middle" font-family="'Noto Serif JP'" font-size="80" fill="rgba(184,147,90,0.2)" font-weight="300">珈</text>
+              <!-- Corner marks -->
+              <line x1="20" y1="20" x2="40" y2="20" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="20" y1="20" x2="20" y2="40" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="380" y1="20" x2="360" y2="20" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="380" y1="20" x2="380" y2="40" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="20" y1="480" x2="40" y2="480" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="20" y1="480" x2="20" y2="460" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="380" y1="480" x2="360" y2="480" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <line x1="380" y1="480" x2="380" y2="460" stroke="rgba(184,147,90,0.4)" stroke-width="1"/>
+              <!-- Label -->
+              <text x="200" y="455" text-anchor="middle" font-family="'Inter'" font-size="9" fill="rgba(24,23,20,0.25)" letter-spacing="3">PHOTO PLACEHOLDER</text>
+            </svg>
+          </div>
+          <!-- Offset accent -->
+          <div id="about-accent" class="absolute -bottom-5 -right-5 w-28 h-28 border border-gold/25 -z-10 hidden md:block"></div>
+        </div>
+      </div>
+
+      <!-- Center: vertical divider -->
+      <div class="hidden lg:flex justify-center">
+        <div class="v-line h-full min-h-80 w-px"></div>
+      </div>
+
+      <!-- Right: Copy -->
+      <div class="reveal-r lg:pl-16">
+        <p class="sec-label mb-3">About Erlbrew</p>
+        <div class="w-10 h-px bg-gold/50 mb-8"></div>
+
+        <h2 class="mask-reveal font-display text-4xl lg:text-5xl font-light text-ink leading-[1.1] tracking-tight mb-6"><span class="mask-inner">
+          Brewed in<br/>
+          <em class="text-sage not-italic">Kawit's spirit.</em>
+        </span></h2>
+
+        <p class="font-sans text-[14px] text-ink-40 leading-[1.9] mb-5 font-light">
+          Kawit, Cavite gave the Philippines its independence. We carry that spirit into every cup — refusing to be ordinary, refusing to rush. Erlbrew opened in 2026 with one idea: that a great coffee shop should feel like a small gift to whoever walks in.
+        </p>
+
+        <p class="font-sans text-[14px] text-ink-40 leading-[1.9] mb-10 font-light">
+          Our menu pulls from two traditions — the precision of Italian espresso and the meditative craft of Japanese matcha. The result is a menu that's worth lingering over.
+        </p>
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-ink-15">
+          <div>
+            <p class="font-display text-3xl font-light text-gold mb-1">2026</p>
+            <p class="font-sans text-[10px] tracking-widest uppercase text-ink-40">Founded</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-light text-gold mb-1">Kawit</p>
+            <p class="font-sans text-[10px] tracking-widest uppercase text-ink-40">Home</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-light text-gold mb-1">Cavite</p>
+            <p class="font-sans text-[10px] tracking-widest uppercase text-ink-40">Philippines</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MENU                                        ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="menu" class="py-28 bg-ink relative overflow-hidden">
+
+  <!-- BG kanji watermark -->
+  <div class="absolute inset-0 flex items-center justify-end pr-8 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+    <span class="font-jp font-bold text-[280px] leading-none text-paper/[.025]" style="writing-mode:vertical-rl">メニュー</span>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+    <!-- Header -->
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="font-jp text-[10px] tracking-[.3em] text-gold/70 uppercase mb-3">Our offerings</p>
+        <h2 class="mask-reveal font-display text-5xl lg:text-6xl font-light text-paper leading-none tracking-tight"><span class="mask-inner">
+          Coffee &amp;<br/>matcha
+        </span></h2>
+      </div>
+      <p class="font-sans text-[13px] text-paper/40 max-w-xs leading-relaxed font-light">
+        All prices in Philippine Pesos. Made to order, one cup at a time.
+      </p>
+    </div>
+
+    <!-- Tab nav rendered here by JS -->
+    <div id="menu-tabs-wrap" class="reveal mb-0"></div>
+
+    <!-- Gold divider -->
+    <div class="h-line mb-10 reveal"></div>
+
+    <!-- Menu panels rendered by JS -->
+    <div id="menu-grid" class="reveal">
+      <p class="text-paper/40 text-sm py-8 text-center font-light">Hot coffee, iced coffee, matcha, fruit soda, croffles and pastries. <a href="/menu" class="text-gold underline underline-offset-4">See the full menu and prices.</a></p>
+    </div>
+
+    <!-- Bottom motif -->
+    <div class="mt-16 pt-10 border-t border-paper/10 reveal">
+      <p class="font-jp text-[11px] tracking-[.4em] text-gold/30 text-center">珈琲 · 抹茶 · アイス · ペストリー · フルーツ</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  GALLERY                                     ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="gallery" class="py-28 bg-paper">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="sec-label mb-3">The space</p>
+        <h2 class="mask-reveal font-display text-5xl lg:text-6xl font-light text-ink leading-none tracking-tight"><span class="mask-inner">
+          Inside the cafe
+        </span></h2>
+      </div>
+      <p class="font-jp text-sm text-gold/50 tracking-[.25em]">ギャラリー</p>
+    </div>
+
+    <!-- Asymmetric grid -->
+    <div class="grid grid-cols-12 grid-rows-2 gap-3 h-[560px] md:h-[640px] reveal">
+
+      <!-- Slot 0: Large left portrait -->
+      <div class="col-span-5 row-span-2 gal-img" id="gal-slot-0" data-caption="Interior">
+        <button type="button" class="gal-open" aria-label="Open photo: Interior"></button>
+        <div class="gal-img-inner h-full" id="gal-inner-0">
+          <svg viewBox="0 0 400 640" class="w-full h-full gal-placeholder" aria-hidden="true">
+            <rect width="400" height="640" fill="#2a2620"/>
+            <ellipse cx="200" cy="300" rx="130" ry="128" fill="none" stroke="rgba(184,147,90,0.12)" stroke-width="1.5"/>
+            <text x="200" y="320" text-anchor="middle" font-family="'Noto Serif JP'" font-size="90" fill="rgba(184,147,90,0.15)" font-weight="300">珈</text>
+            <text x="200" y="570" text-anchor="middle" font-family="'Inter'" font-size="9" fill="rgba(244,239,230,0.2)" letter-spacing="3">INTERIOR</text>
+          </svg>
+        </div>
+        <div class="absolute bottom-4 left-4 z-10"><p class="font-jp text-[10px] text-paper/50 tracking-widest">店内</p></div>
+      </div>
+
+      <!-- Slot 1: Top right 1 -->
+      <div class="col-span-4 row-span-1 gal-img" id="gal-slot-1" data-caption="Matcha">
+        <button type="button" class="gal-open" aria-label="Open photo: Matcha"></button>
+        <div class="gal-img-inner h-full" id="gal-inner-1" style="background:#1e2820;min-height:200px">
+          <svg viewBox="0 0 320 280" class="w-full h-full gal-placeholder" aria-hidden="true">
+            <rect width="320" height="280" fill="#1e2820"/>
+            <circle cx="160" cy="130" r="70" fill="none" stroke="rgba(77,107,72,0.2)" stroke-width="1.5"/>
+            <text x="160" y="150" text-anchor="middle" font-family="'Noto Serif JP'" font-size="60" fill="rgba(77,107,72,0.25)" font-weight="300">抹</text>
+            <text x="160" y="252" text-anchor="middle" font-family="'Inter'" font-size="9" fill="rgba(244,239,230,0.2)" letter-spacing="3">MATCHA</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slot 2: Top right 2 -->
+      <div class="col-span-3 row-span-1 gal-img" id="gal-slot-2" data-caption="Latte Art">
+        <button type="button" class="gal-open" aria-label="Open photo: Latte Art"></button>
+        <div class="gal-img-inner h-full" id="gal-inner-2" style="background:#2a1f18;min-height:200px">
+          <svg viewBox="0 0 240 280" class="w-full h-full gal-placeholder" aria-hidden="true">
+            <rect width="240" height="280" fill="#2a1f18"/>
+            <circle cx="120" cy="130" r="55" fill="none" stroke="rgba(184,147,90,0.2)" stroke-width="1.5"/>
+            <text x="120" y="150" text-anchor="middle" font-family="'Noto Serif JP'" font-size="50" fill="rgba(184,147,90,0.2)" font-weight="300">琲</text>
+            <text x="120" y="252" text-anchor="middle" font-family="'Inter'" font-size="9" fill="rgba(244,239,230,0.2)" letter-spacing="3">LATTE ART</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slot 3: Bottom right 1 -->
+      <div class="col-span-3 row-span-1 gal-img" id="gal-slot-3" data-caption="Croffles">
+        <button type="button" class="gal-open" aria-label="Open photo: Croffles"></button>
+        <div class="gal-img-inner h-full" id="gal-inner-3" style="background:#1a1c18;min-height:200px">
+          <svg viewBox="0 0 240 280" class="w-full h-full gal-placeholder" aria-hidden="true">
+            <rect width="240" height="280" fill="#1a1c18"/>
+            <circle cx="120" cy="130" r="55" fill="none" stroke="rgba(122,59,40,0.2)" stroke-width="1.5"/>
+            <text x="120" y="150" text-anchor="middle" font-family="'Noto Serif JP'" font-size="50" fill="rgba(122,59,40,0.2)" font-weight="300">焼</text>
+            <text x="120" y="252" text-anchor="middle" font-family="'Inter'" font-size="9" fill="rgba(244,239,230,0.2)" letter-spacing="3">CROFFLES</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slot 4: Bottom right 2 -->
+      <div class="col-span-4 row-span-1 gal-img" id="gal-slot-4" data-caption="The Counter">
+        <button type="button" class="gal-open" aria-label="Open photo: The Counter"></button>
+        <div class="gal-img-inner h-full" id="gal-inner-4" style="background:#232420;min-height:200px">
+          <svg viewBox="0 0 320 280" class="w-full h-full gal-placeholder" aria-hidden="true">
+            <rect width="320" height="280" fill="#232420"/>
+            <circle cx="160" cy="130" r="70" fill="none" stroke="rgba(244,239,230,0.06)" stroke-width="1.5"/>
+            <text x="160" y="150" text-anchor="middle" font-family="'Noto Serif JP'" font-size="60" fill="rgba(244,239,230,0.07)" font-weight="300">場</text>
+            <text x="160" y="252" text-anchor="middle" font-family="'Inter'" font-size="9" fill="rgba(244,239,230,0.2)" letter-spacing="3">THE COUNTER</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MOBILE COFFEE CART                          ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="events" class="py-28 bg-cream relative">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="sec-label mb-3">We come to you</p>
+        <h2 class="mask-reveal font-display text-5xl lg:text-6xl font-light text-ink leading-none tracking-tight"><span class="mask-inner">
+          Coffee cart<br/>for events
+        </span></h2>
+      </div>
+      <p class="font-jp text-sm text-gold/50 tracking-[.25em]">出張コーヒーカー</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      <!-- Left: info -->
+      <div class="reveal">
+        <p class="font-sans text-[14px] text-ink leading-[1.8] font-light mb-8">
+          We bring the café to you. Whether it's a wedding, corporate event,
+          market, or private party — Erlbrew's mobile coffee cart serves
+          specialty coffee, matcha, and craft drinks on-site.
+          <a href="/events" class="text-sage underline underline-offset-4 hover:text-ink transition-colors">See event details and check your date.</a>
+        </p>
+        <ul class="ev-features mb-10">
+          <li>
+            <span class="ev-f-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14.5" r="4.5"/><circle cx="15" cy="14.5" r="4.5"/><path d="M10.5 5.5L12 4l1.5 1.5L12 7z"/></svg>
+            </span>
+            <span class="ev-f-text">Weddings &amp; engagement parties</span>
+          </li>
+          <li>
+            <span class="ev-f-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="16"/><path d="M9 8.5h1.5M13.5 8.5H15M9 12h1.5M13.5 12H15M9 15.5h1.5M13.5 15.5H15"/></svg>
+            </span>
+            <span class="ev-f-text">Corporate events &amp; office gatherings</span>
+          </li>
+          <li>
+            <span class="ev-f-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9L6 4.5h12L19.5 9"/><path d="M4.5 9a2.1 2.1 0 004.2 0 2.1 2.1 0 004.2 0 2.1 2.1 0 004.2 0 2.1 2.1 0 004.2 0"/><path d="M6 13.5v6h12v-6"/></svg>
+            </span>
+            <span class="ev-f-text">Markets, bazaars &amp; pop-ups</span>
+          </li>
+          <li>
+            <span class="ev-f-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l1.1 3.2 3.2 1.1-3.2 1.1L11 13.6 9.9 10.4 6.7 9.3l3.2-1.1z"/><path d="M17.5 13.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>
+            </span>
+            <span class="ev-f-text">Private parties &amp; celebrations</span>
+          </li>
+        </ul>
+        <div class="ev-contact">
+          <p class="ev-note">
+            Fill out the form and we'll get back to you within 24 hours.
+            Prefer social? Message us directly.
+          </p>
+          <div class="ev-socials">
+            <a href="https://instagram.com/erlbrewcafe" target="_blank" rel="noopener" class="ev-social">
+              Instagram
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61590518994157" target="_blank" rel="noopener" class="ev-social">
+              Facebook
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal" style="transition-delay:.12s">
+        <div class="ev-success" id="ev-success" role="status" tabindex="-1">
+          <svg class="ev-check" viewBox="0 0 56 56" aria-hidden="true">
+            <circle cx="28" cy="28" r="26"/>
+            <path d="M18 29.5l7 7 13-14"/>
+          </svg>
+          <p class="font-display text-3xl font-light text-sage mb-2">Thank you!</p>
+          <p class="font-sans text-[13px] text-ink-40">Your inquiry is on its way — we'll get back to you within 24 hours.</p>
+        </div>
+        <form id="ev-form" class="ev-form" novalidate>
+          <div class="ev-card full">
+            <div class="ev-card-head">
+              <span class="ev-card-title">Inquiry Form</span>
+              <span class="ev-reply-pill" aria-label="We reply within 24 hours">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.4V6l1.8 1.1"/></svg>
+                24-hr reply
+              </span>
+            </div>
+            <div class="ev-banner full" id="ev-banner" role="alert"></div>
+            <div class="ev-form-grid">
+              <div>
+                <label for="ev-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="ev-name" name="name" required aria-required="true" autocomplete="name" aria-describedby="ev-name-err" placeholder="Your name"/>
+                <p class="ev-err" id="ev-name-err"></p>
+              </div>
+              <div>
+                <label for="ev-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="ev-email" name="email" required aria-required="true" autocomplete="email" inputmode="email" aria-describedby="ev-email-err" placeholder="you@example.com"/>
+                <p class="ev-err" id="ev-email-err"></p>
+              </div>
+              <div class="full">
+                <span class="ev-form-label" id="ev-type-label">Event type <span class="ev-optional">optional</span></span>
+                <div class="ev-chips" role="radiogroup" aria-labelledby="ev-type-label">
+                  <label class="ev-chip"><input type="radio" name="event_type" value="Wedding"/><span>Wedding / Engagement</span></label>
+                  <label class="ev-chip"><input type="radio" name="event_type" value="Corporate"/><span>Corporate / Office</span></label>
+                  <label class="ev-chip"><input type="radio" name="event_type" value="Market"/><span>Market / Bazaar / Pop-up</span></label>
+                  <label class="ev-chip"><input type="radio" name="event_type" value="Private Party"/><span>Private Party</span></label>
+                  <label class="ev-chip"><input type="radio" name="event_type" value="Other"/><span>Other</span></label>
+                </div>
+              </div>
+              <div class="full ev-date-wrap">
+                <span class="ev-form-label" id="ev-date-label">Event date <span class="ev-optional">optional</span></span>
+                <input type="hidden" id="ev-date" name="event_date"/>
+                <button type="button" id="ev-date-display" class="ev-date-field" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="ev-date-label">
+                  <span id="ev-date-text" class="ev-date-placeholder">Select a date</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>
+                </button>
+                <div class="ev-cal" id="ev-cal" role="dialog" aria-label="Choose event date" hidden>
+                  <div class="ev-cal-head">
+                    <button type="button" class="ev-cal-nav" id="ev-cal-prev" aria-label="Previous month">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+                    </button>
+                    <span class="ev-cal-title" id="ev-cal-title" aria-live="polite"></span>
+                    <button type="button" class="ev-cal-nav" id="ev-cal-next" aria-label="Next month">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+                    </button>
+                  </div>
+                  <div class="ev-cal-grid ev-cal-dow" aria-hidden="true">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  </div>
+                  <div class="ev-cal-grid" id="ev-cal-days"></div>
+                  <div class="ev-cal-foot">
+                    <button type="button" id="ev-cal-clear" class="ev-cal-action">Clear</button>
+                    <button type="button" id="ev-cal-today" class="ev-cal-action">Today</button>
+                  </div>
+                </div>
+              </div>
+              <div class="full">
+                <label for="ev-message">Tell us about your event <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="ev-message" name="message" required aria-required="true" aria-describedby="ev-message-err" placeholder="Location, estimated number of guests, and anything else we should know."></textarea>
+                <p class="ev-err" id="ev-message-err"></p>
+              </div>
+              <div class="full">
+                <button type="submit" id="ev-submit" class="btn-dark ev-submit w-full justify-center">
+                  <span id="ev-submit-label">Send Inquiry</span>
+                  <svg class="ev-btn-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h11M8.5 3L12.5 7l-4 4"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom motif -->
+    <div class="mt-16 pt-10 border-t border-ink/8 reveal">
+      <p class="font-jp text-[11px] tracking-[.4em] text-gold/30 text-center">出張 · ケータリング · イベント</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  VISIT                                       ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="visit" class="py-28 bg-cream relative">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="reveal mb-16">
+      <p class="sec-label mb-3">Plan your visit</p>
+      <h2 class="mask-reveal font-display text-5xl lg:text-6xl font-light text-ink leading-none tracking-tight"><span class="mask-inner">
+        Find us in Kawit
+        <span class="font-jp text-2xl font-light text-ink/20 ml-4 tracking-[.2em]">アクセス</span>
+      </span></h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: info -->
+      <div class="space-y-12">
+
+        <!-- Hours -->
+        <div class="reveal">
+          <div class="flex items-center gap-3 mb-5">
+            <p class="font-sans text-[11px] tracking-[.2em] uppercase text-ink-40 font-medium">Hours</p>
+            <span class="font-jp text-[10px] text-gold/60 tracking-widest">営業時間</span>
+          </div>
+          <div class="border-t border-ink-15" id="hours-container">
+            <div class="hr-row"><span class="text-ink-40 font-sans font-light">Monday – Sunday</span><span class="text-ink font-sans font-medium">8:00 AM – 9:00 PM</span></div>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="reveal" style="transition-delay:.1s">
+          <div class="flex items-center gap-3 mb-5">
+            <p class="font-sans text-[11px] tracking-[.2em] uppercase text-ink-40 font-medium">Address</p>
+            <span class="font-jp text-[10px] text-gold/60 tracking-widest">住所</span>
+          </div>
+          <address class="not-italic">
+            <p class="font-sans text-[14px] text-ink leading-[1.8] font-light">
+              Unit 1C, Wash 'n Spices Auto Oasis<br/>
+              Lot 4 Azalea St. corner Advincula Ave.<br/>
+              San Sebastian, Kawit, Cavite<br/>
+              Philippines
+            </p>
+          </address>
+          <div class="mt-5 flex flex-col gap-2">
+            <a href="tel:+639273300854" class="font-sans text-[14px] text-ink-40 hover:text-ink transition-colors no-underline font-light">+63 927 330 0854</a>
+            <a href="mailto:erlbrewcafe@gmail.com" class="font-sans text-[13px] text-ink-40 hover:text-ink transition-colors no-underline font-light">erlbrewcafe@gmail.com</a>
+          </div>
+          <a href="https://www.google.com/maps/place/Erlbrew+Cafe/@14.4102928,120.8984602,17z/data=!4m6!3m5!1s0x3397d3103effdf7f:0xf3ef84de2c1de928!8m2!3d14.4102928!4d120.9010351!16s%2Fg%2F11npkr_p12?entry=ttu&amp;g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-5 font-sans text-[12px] font-medium tracking-[.1em] uppercase text-sage hover:text-ink transition-colors no-underline">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open in Maps
+          </a>
+          <div class="google-rating">
+            <div class="google-rating-head">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
+                <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
+                <path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/>
+                <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
+              </svg>
+              <p class="google-rating-title">Google reviews</p>
+            </div>
+            <div class="google-rating-line">
+              <span class="google-rating-grade">Read real customer feedback</span>
+              <span class="google-star-inline" aria-hidden="true">★★★★★</span>
+            </div>
+            <span class="google-rating-copy">Updated live on Google Maps</span>
+            <a href="https://www.google.com/maps/place/Erlbrew+Cafe/@14.4102928,120.8984602,17z/data=!4m6!3m5!1s0x3397d3103effdf7f:0xf3ef84de2c1de928!8m2!3d14.4102928!4d120.9010351!16s%2Fg%2F11npkr_p12?entry=ttu" target="_blank" rel="noopener" class="google-rating-link">
+              View names & comments on Google
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="reveal" style="transition-delay:.2s">
+          <div class="flex items-center gap-3 mb-5">
+            <p class="font-sans text-[11px] tracking-[.2em] uppercase text-ink-40 font-medium">Follow</p>
+            <span class="font-jp text-[10px] text-gold/60 tracking-widest">連絡先</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <a href="https://instagram.com/erlbrewcafe" target="_blank" rel="noopener" class="inline-flex items-center gap-3 font-sans text-sm text-ink-40 hover:text-ink transition-colors no-underline font-light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @erlbrewcafe &nbsp;·&nbsp; Instagram
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61590518994157" target="_blank" rel="noopener" class="inline-flex items-center gap-3 font-sans text-sm text-ink-40 hover:text-ink transition-colors no-underline font-light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              Erlbrew Café &nbsp;·&nbsp; Facebook
+            </a>
+            <a href="https://www.threads.com/@erlbrewcafe" target="_blank" rel="noopener" class="inline-flex items-center gap-3 font-sans text-sm text-ink-40 hover:text-ink transition-colors no-underline font-light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21c-5 0-8-3.4-8-9s3-9 8-9c4.2 0 6.8 2.3 7.5 5.4"/><path d="M12 16.5c-2 0-3.2-1-3.2-2.5S10 11.5 12 11.5c2.6 0 3.8 1.5 3.8 3.2 0 1.4-.9 2.3-2 2.3-1 0-1.6-.6-1.6-1.5 0-1.4 1.6-2.1 3.4-1.6"/></svg>
+              @erlbrewcafe &nbsp;·&nbsp; Threads
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: map -->
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="map-wrap" id="map-wrap" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.292531966692!2d120.89846017598799!3d14.410292786053866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d3103effdf7f%3A0xf3ef84de2c1de928!2sErlbrew%20Cafe!5e0!3m2!1sen!2sph!4v1782271458436!5m2!1sen!2sph">
+          <!-- The Google Maps embed is heavy (scripts, tiles, WebGL). It is only loaded once the visitor
+               arrives here and stops scrolling — or taps the card — so it can't compete with scrolling. -->
+          <button type="button" class="map-facade" id="map-facade" aria-label="Load the interactive map of Erlbrew Café">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8935A" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+            <span class="map-fac-title">Erlbrew Café</span>
+            <span class="map-fac-sub">Azalea St. corner Advincula Ave., Kawit</span>
+            <span class="map-fac-cta">Load interactive map</span>
+          </button>
+          <noscript><a class="map-fac-link" href="https://www.google.com/maps/place/Erlbrew+Cafe/@14.4102928,120.8984602,17z" target="_blank" rel="noopener">Open Erlbrew Café in Google Maps</a></noscript>
+        </div>
+        <p class="mt-3 font-sans text-[11px] text-ink-40 tracking-wide text-right">
+          Azalea St. corner Advincula Ave., Kawit
+        </p>
+
+        <!-- CTA below map -->
+        <div class="mt-8 pt-8 border-t border-ink-15">
+          <a href="/menu" class="btn-outline-dark w-full justify-center">
+            View our full menu
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  FOOTER                                      ║
+     ╚══════════════════════════════════════════════╝ -->
+<footer class="bg-ink py-14">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-paper/10">
+
+      <!-- Brand -->
+      <div>
+        <p class="font-display text-3xl font-light text-paper tracking-tight mb-1">Erlbrew</p>
+        <p class="font-jp text-[10px] text-gold/50 tracking-[.3em]">アーブリュー カフェ</p>
+        <p class="font-sans text-[12px] text-paper/30 mt-4 leading-relaxed font-light">
+          A quiet corner in Kawit, Cavite.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="flex flex-col gap-3">
+        <p class="font-sans text-[10px] tracking-[.25em] uppercase text-paper/30 mb-1">Navigate</p>
+        <a href="#about"   class="font-sans text-[13px] text-paper/50 hover:text-paper transition-colors no-underline font-light">About</a>
+        <a href="/menu"    class="font-sans text-[13px] text-paper/50 hover:text-paper transition-colors no-underline font-light">Menu</a>
+        <a href="#gallery" class="font-sans text-[13px] text-paper/50 hover:text-paper transition-colors no-underline font-light">Gallery</a>
+        <a href="/events"  class="font-sans text-[13px] text-paper/50 hover:text-paper transition-colors no-underline font-light">Coffee Cart</a>
+        <a href="/contact" class="font-sans text-[13px] text-paper/50 hover:text-paper transition-colors no-underline font-light">Visit</a>
+      </div>
+
+      <!-- Address -->
+      <div>
+        <p class="font-sans text-[10px] tracking-[.25em] uppercase text-paper/30 mb-3">Find us</p>
+        <address class="not-italic font-sans text-[12px] text-paper/40 leading-[1.9] font-light">
+          Unit 1C, Wash 'n Spices Auto Oasis<br/>
+          Lot 4 Azalea St. corner Advincula Ave.<br/>
+          San Sebastian, Kawit, Cavite 4104<br/>
+          Philippines<br/>
+          <a href="tel:+639273300854" class="hover:text-paper/70 transition-colors">+63 927 330 0854</a><br/>
+          <a href="mailto:erlbrewcafe@gmail.com" class="hover:text-paper/70 transition-colors">erlbrewcafe@gmail.com</a>
+        </address>
+        <div class="flex gap-5 mt-5">
+          <a href="https://instagram.com/erlbrewcafe" target="_blank" rel="noopener" class="font-sans text-[11px] text-paper/30 hover:text-paper/70 transition-colors no-underline tracking-wide">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61590518994157" target="_blank" rel="noopener" class="font-sans text-[11px] text-paper/30 hover:text-paper/70 transition-colors no-underline tracking-wide">Facebook</a>
+          <a href="https://www.threads.com/@erlbrewcafe" target="_blank" rel="noopener" class="font-sans text-[11px] text-paper/30 hover:text-paper/70 transition-colors no-underline tracking-wide">Threads</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8">
+      <div class="ft-legal">
+        <a href="/privacy" class="ft-lnk">Privacy Policy</a>
+        <a href="/cookies" class="ft-lnk">Cookie Policy</a>
+        <a href="/terms"   class="ft-lnk">Terms of Service</a>
+        <button type="button" class="ft-lnk" data-cookie-settings>Cookie settings</button>
+      </div>
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <p class="font-sans text-[11px] text-paper/20 font-light">© 2026 Erlbrew Café. All rights reserved.</p>
+        <p class="font-jp text-[10px] text-paper/15 tracking-[.3em]">珈琲と静寂の空間</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  COOKIE CONSENT                              ║
+     ╚══════════════════════════════════════════════╝ -->
+<div id="cookie-bar" class="ck-bar" role="region" aria-label="Cookie consent" aria-live="polite" hidden inert>
+  <div class="ck-in">
+    <div>
+      <p class="ck-title">A quiet word about cookies</p>
+      <p class="ck-text">
+        We only use the handful of cookies needed to keep this site running — no ads, no analytics, no tracking.
+        Read our <a href="/cookies">Cookie Policy</a> or our <a href="/privacy">Privacy Policy</a> for the detail.
+      </p>
+    </div>
+    <div class="ck-acts">
+      <button type="button" class="ck-btn ck-ghost" id="ck-essential">Essential only</button>
+      <button type="button" class="ck-btn ck-solid" id="ck-accept">Accept</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  SCRIPTS                                     ║
+     ╚══════════════════════════════════════════════╝ -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

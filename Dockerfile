@@ -46,7 +46,7 @@ COPY --from=frontend-builder /build/dist /srv
 COPY Caddyfile /etc/caddy/Caddyfile
 
 # ── Runtime stage ──────────────────────────────────────────────────────────
-FROM node:20-bookworm-slim
+FROM node:20-bookworm-slim AS runtime
 
 WORKDIR /app
 

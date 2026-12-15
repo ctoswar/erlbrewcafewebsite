@@ -1026,16 +1026,61 @@ document.addEventListener('DOMContentLoaded',()=>{
   loadSeasonal();
 });
 
-function scheduleHeroScene(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const start = () => import('./hero.js').catch(error => {
-    console.error('Could not start the hero scene:', error);
-  });
-  if('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2500 });
-  else setTimeout(start, 900);
+let heroSceneScheduled = false;
+function heroSceneUnavailable(){
+  window.__hero3dReady = true;
+  window.dispatchEvent(new Event('hero3d:failed'));
 }
-if(document.readyState === 'complete') scheduleHeroScene();
-else window.addEventListener('load', scheduleHeroScene, { once:true });
+/* Software renderers (SwiftShader, llvmpipe, basic display adapters) cannot
+   draw this scene at a usable frame rate. Keep the matching poster instead of
+   downloading and running three.js on the CPU. */
+function hasHardwareWebGL(){
+  try {
+    const probe = document.createElement('canvas');
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if(!gl) return false;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const lose = gl.getExtension('WEBGL_lose_context');
+    if(lose) lose.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render|mesa offscreen/i.test(renderer);
+  } catch {
+    return false;
+  }
+}
+function scheduleHeroScene(){
+  if(heroSceneScheduled) return;
+  heroSceneScheduled = true;
+  const capture = new URLSearchParams(window.location.search).has('capture');
+  if(!capture && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasHardwareWebGL())){
+    heroSceneUnavailable();
+    return;
+  }
+  /* Start the lazy import immediately after the first paint instead of waiting
+     for an idle period, which can arrive seconds later on a busy page. The
+     module is parsed while the poster is on screen; scene setup is held until
+     the page is interactive so shader compilation never blocks first input. */
+  const start = () => import('./hero.js').then(module => {
+    const capture = new URLSearchParams(window.location.search).has('capture');
+    window.setTimeout(() => {
+      try{ module.initHero3D(); }
+      catch(error){ console.error('Could not start the hero scene:', error); heroSceneUnavailable(); }
+    }, capture ? 0 : 4000);
+  }).catch(error => {
+    console.error('Could not start the hero scene:', error);
+    heroSceneUnavailable();
+  });
+  requestAnimationFrame(() => requestAnimationFrame(start));
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleHeroScene, { once:true });
+else scheduleHeroScene();
+
+/* Transitions are armed only after load so nothing animates on the first paint. */
+function enableUiTransitions(){
+  document.documentElement.classList.add('ui-ready');
+}
+if(document.readyState === 'complete') enableUiTransitions();
+else window.addEventListener('load', enableUiTransitions, { once:true });
 
 /* ── Re-run tab indicator once menu tabs render (menu loads async) ── */
 const _renderMenuOrig = renderMenu;

@@ -18,23 +18,6 @@ export default defineConfig(({ mode }) => ({
         open: false,
       })]
       : []),
-    {
-      name: 'async-home-css',
-      transformIndexHtml: {
-        order: 'post',
-        handler(html, context) {
-          if (!context.path.endsWith('/index.html')) return html;
-          const asyncHtml = html.replace(
-            /<link rel="stylesheet" crossorigin href="([^"]+)">/g,
-            '<link rel="stylesheet" crossorigin href="$1" media="print" onload="this.media=\'all\'">',
-          );
-          const stylesheets = [...asyncHtml.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g)]
-            .map((match) => `<link rel="stylesheet" href="${match[1]}">`)
-            .join('');
-          return asyncHtml.replace('<noscript></noscript>', `<noscript>${stylesheets}</noscript>`);
-        },
-      },
-    },
   ],
   build: {
     outDir: resolve(projectRoot, 'dist'),

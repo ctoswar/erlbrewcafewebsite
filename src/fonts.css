@@ -72,3 +72,38 @@
     U+30D2, U+30D5, U+30E1, U+30E5, U+30FC, U+5834, U+5BC2, U+6240, U+73C8,
     U+7432, U+7A7A, U+91B8, U+9593, U+9759;
 }
+
+/* Metric-matched local fallbacks. The swap happens at the same optical size
+   and line box, so the first paint does not jump when the webfonts land. */
+@font-face {
+  font-family: 'Inter Fallback';
+  font-style: normal;
+  font-weight: 300 500;
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Fallback';
+  font-style: normal;
+  font-weight: 300 500;
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 88.2%;
+  ascent-override: 104.3%;
+  descent-override: 32.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Fallback';
+  font-style: italic;
+  font-weight: 300 500;
+  src: local('Georgia Italic'), local('Georgia');
+  size-adjust: 78.2%;
+  ascent-override: 117.6%;
+  descent-override: 37.1%;
+  line-gap-override: 0%;
+}

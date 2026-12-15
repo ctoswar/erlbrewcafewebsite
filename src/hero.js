@@ -16,24 +16,52 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
    Pure-black sky, faint stars, soft bloom + vignette + grain.
    ══════════════════════════════════════════════════════════════════════ */
 
+function markHeroReady(){
+  if(window.__hero3dReady) return;
+  window.__hero3dReady = true;
+  window.dispatchEvent(new Event('hero3d:ready'));
+}
+function markHeroFailed(error){
+  if(error) console.warn('Hero scene unavailable; keeping the static hero poster.', error);
+  window.__hero3dReady = true;
+  window.dispatchEvent(new Event('hero3d:failed'));
+}
+
 function initHero3D(){
+  if(window.__erlbrewHero3dInit) return;
+  window.__erlbrewHero3dInit = true;
+
+  const canvases = document.querySelectorAll('#hero-webgl');
+  for(let i = 1; i < canvases.length; i++) canvases[i].remove();
   const canvas = document.getElementById('hero-webgl');
   const hero   = document.getElementById('hero');
-  if(!canvas || !hero) return;
+  if(!canvas || !hero){ markHeroFailed(); return; }
+
+
+  let params;
+  try{ params = new URLSearchParams(window.location.search); }catch(e){ params = new URLSearchParams(); }
+  const captureMode = params.has('capture');
+  const captureMobile = params.get('capture') === 'mobile';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduceMotion) return;
+  if(reduceMotion && !captureMode){ markHeroFailed(); return; }
 
   let renderer;
   try{
     renderer = new THREE.WebGLRenderer({ canvas, antialias:false, alpha:false, powerPreference:'high-performance' });
-  }catch(error){ console.warn('WebGL unavailable; keeping the static hero poster.', error); return; }
+  }catch(error){ markHeroFailed(error); return; }
   renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   const DEVICE_DPR = window.devicePixelRatio || 1;
-  const mobile = window.innerWidth < 720;
+  const mobile = captureMobile || window.innerWidth < 768;
   let DPR = Math.min(DEVICE_DPR, mobile ? 1 : 1.5);
   renderer.setPixelRatio(DPR);
+
+  /* The poster is rendered at one of these fixed design ratios. The canvas uses
+     the same intrinsic ratio and object-fit:cover, so poster and live scene line
+     up pixel for pixel at every viewport, then crop identically. */
+  const DESIGN_W = mobile ? 800 : 1600;
+  const DESIGN_H = mobile ? 1400 : 1000;
 
   const FOV = 38, CAM_Z = 56;
   const scene  = new THREE.Scene();
@@ -47,6 +75,8 @@ function initHero3D(){
   const mod = (a, n) => ((a % n) + n) % n;
   function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  /* Fixed seeds keep the first frame byte-identical to the generated poster. */
+  const R_STARS = mulberry32(31), R_PETALS = mulberry32(57);
   const spanHAt = z => 2 * Math.tan(rad(FOV / 2)) * (CAM_Z - z);
 
   const U = { uTime: { value: 0 } };
@@ -147,8 +177,8 @@ function initHero3D(){
   const stars = (function(){
     const N = 72, pos = new Float32Array(N * 3), seed = new Float32Array(N * 2);
     for(let i = 0; i < N; i++){
-      pos[i*3] = (Math.random() - .5) * 2; pos[i*3+1] = Math.random() * .75 + .25;
-      seed[i*2] = Math.random() * 6.283; seed[i*2+1] = .5 + Math.random() * 1.1;
+      pos[i*3] = (R_STARS() - .5) * 2; pos[i*3+1] = R_STARS() * .75 + .25;
+      seed[i*2] = R_STARS() * 6.283; seed[i*2+1] = .5 + R_STARS() * 1.1;
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -259,10 +289,10 @@ function initHero3D(){
       vertexColors: true, side: THREE.DoubleSide, roughness: .6, emissive: 0x4a1226, emissiveIntensity: .45 }), N);
     const P = [];
     for(let i = 0; i < N; i++){
-      const z = -34 + Math.random() * 44, hH = spanHAt(z) * .5 + 6, hW = hH * 2.2;
-      P.push({ x: (Math.random() * 2 - 1) * hW, y: (Math.random() * 2 - 1) * hH, z, hW, hH,
-        sp: .55 + Math.random() * .9, sa: .5 + Math.random() * 1.3, sf: .3 + Math.random() * .5, ph: Math.random() * 6.283,
-        r1: (Math.random() - .5) * 1.8, r2: (Math.random() - .5) * 1.8, r3: (Math.random() - .5) * 1.2, s: .7 + Math.random() * .8 });
+      const z = -34 + R_PETALS() * 44, hH = spanHAt(z) * .5 + 6, hW = hH * 2.2;
+      P.push({ x: (R_PETALS() * 2 - 1) * hW, y: (R_PETALS() * 2 - 1) * hH, z, hW, hH,
+        sp: .55 + R_PETALS() * .9, sa: .5 + R_PETALS() * 1.3, sf: .3 + R_PETALS() * .5, ph: R_PETALS() * 6.283,
+        r1: (R_PETALS() - .5) * 1.8, r2: (R_PETALS() - .5) * 1.8, r3: (R_PETALS() - .5) * 1.2, s: .7 + R_PETALS() * .8 });
     }
     mesh.frustumCulled = false; scene.add(mesh);
     return { mesh, P, N };
@@ -293,7 +323,7 @@ function initHero3D(){
     composer.setPixelRatio(DPR); composer.setSize(CW, CH);
   }
   function fit(){
-    CW = hero.clientWidth || window.innerWidth; CH = hero.clientHeight || window.innerHeight;
+    CW = DESIGN_W; CH = DESIGN_H;
     resizeBuffers();
     camera.aspect = CW / CH; camera.updateProjectionMatrix();
     wide = spanHAt(0) * camera.aspect >= 72;
@@ -306,7 +336,6 @@ function initHero3D(){
       branch.position.set(w / 2, h / 2, branchZ); branch.scale.setScalar(wide ? h * 1.18 : Math.min(h * .72, w * 1.45)); }
     stars.material.uniforms.uBox.value.set(spanHAt(-110) * camera.aspect * .5, spanHAt(-110) * .5);
     bloom.resolution.set(CW, CH);
-    if(reduceMotion) renderFrame(3.0);
   }
 
   /* ══ 6 · LOOP ═════════════════════════════════════════════════════ */
@@ -321,7 +350,7 @@ function initHero3D(){
 
   /* Keep the same scene while scaling its resolution and post-processing to the device. */
   const TIERS = [
-    { dpr: Math.min(DEVICE_DPR, mobile ? 1 : 1.5), samples: 0, bloom: true, ms: mobile ? 33 : 22 },
+    { dpr: Math.min(DEVICE_DPR, mobile ? 1 : 1.5), samples: 0, bloom: false, ms: mobile ? 33 : 22 },
     { dpr: 1, samples: 0, bloom: false, ms: 33 },
   ];
   let tier = 0, ema = 16.7, slowMs = 0, fastMs = 0, warm = 0, lastDown = 0, flips = 0, lastRender = 0;
@@ -345,7 +374,21 @@ function initHero3D(){
     else if(fastMs > 12000 && tier > 0 && flips < 2 && now - lastDown > 30000){ applyTier(tier - 1); }
   }
 
-  let elapsed = 0, last = performance.now(), started = false;
+  let elapsed = 0, last = performance.now();
+  let revealed = false;
+  function revealScene(){
+    if(revealed) return;
+    revealed = true;
+    canvas.classList.add('is-ready');
+    markHeroReady();                       // splash can lift on the first painted frame
+    if(!captureMode){
+      window.setTimeout(() => {            // crossfade has finished; drop the poster
+        const poster = document.getElementById('hero-poster');
+        const layer = poster && (poster.closest('.hero-poster') || poster);
+        if(layer && layer.parentNode) layer.parentNode.removeChild(layer);
+      }, 340);
+    }
+  }
   function renderFrame(t){
     U.uTime.value = t; finish.uniforms.uTime.value = t;
     moon.rotation.y = -1.5 + t * .012;
@@ -369,7 +412,6 @@ function initHero3D(){
     scrollCur += (clamp01(window.scrollY / (CH * .75)) - scrollCur) * .07;   // the hero sits at the top of the page: no layout read needed
     renderFrame(elapsed);
     govern(ms, now);
-    if(!started){ started = true; canvas.classList.add('is-ready'); }
     frameId = requestAnimationFrame(tick);
   }
   const stop = () => {
@@ -377,6 +419,7 @@ function initHero3D(){
     cancelAnimationFrame(frameId);
   };
   const start = () => {
+    if(revealed === false || captureMode) return;
     if(running || !visible || document.hidden) return;
     running = true;
     last = performance.now();
@@ -399,10 +442,12 @@ function initHero3D(){
     }, 150);
   });
   fit();
-  if((navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 && DEVICE_DPR >= 2)) applyTier(1);
+  if(mobile || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 && DEVICE_DPR >= 2)) applyTier(1);
   renderFrame(0);
-  canvas.classList.add('is-ready');
-  start();
+  /* Let the first frame reach the compositor before fading the poster out.
+     The scene animation only starts after the 280ms crossfade completes. */
+  requestAnimationFrame(() => requestAnimationFrame(revealScene));
+  if(!captureMode) window.setTimeout(start, 360);
   window.addEventListener('pagehide', event => {
     stop();
     if(event.persisted) return;
@@ -425,4 +470,4 @@ function initHero3D(){
   }, { once:true });
 }
 
-initHero3D();
+export { initHero3D };

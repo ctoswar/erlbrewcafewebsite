@@ -1,0 +1,9 @@
+tunnel: YOUR-TUNNEL-UUID
+credentials-file: /etc/cloudflared/YOUR-TUNNEL-UUID.json
+
+ingress:
+  - hostname: erlbrewcafe.page
+    service: http://127.0.0.1:8080
+  - hostname: www.erlbrewcafe.page
+    service: http://127.0.0.1:8080
+  - service: http_status:404

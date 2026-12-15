@@ -3,10 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: runtime
     container_name: erlbrew-backend
     restart: unless-stopped
     ports:
-      - "${PORT:-3002}:3000"
+      - "127.0.0.1:${PORT:-3002}:3000"
     environment:
       DB_HOST: "${DB_HOST:-192.168.75.101}"
       DB_PORT: "${DB_PORT:-3306}"
@@ -25,6 +26,46 @@ services:
       - ./server/.env:/app/server/.env
       # Persist uploaded images across container restarts
       - uploads_data:/app/server/uploads
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend-site
+    container_name: erlbrew-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    environment:
+      SITE_ADDRESS: ":8080"
+      SITE_ROOT: /srv
+      UPLOADS_ROOT: /
+      BACKEND: erlbrew:3000
+    volumes:
+      - uploads_data:/uploads:ro
+    depends_on:
+      erlbrew:
+        condition: service_started
+      image-optimizer:
+        condition: service_completed_successfully
+
+  image-optimizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend-builder
+    command: ["node", "scripts/optimize-images.js"]
+    environment:
+      UPLOADS_SOURCE_DIR: /uploads
+      UPLOADS_OUTPUT_DIR: /uploads
+      IMAGE_OPTIMIZER_ONLY: "1"
+    volumes:
+      - uploads_data:/uploads
+    depends_on:
+      erlbrew:
+        condition: service_started
+
+    restart: "no"
 
 volumes:
   uploads_data:

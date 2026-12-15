@@ -1,0 +1,45 @@
+{$SITE_ADDRESS:127.0.0.1:8080} {
+	root * {$SITE_ROOT}
+
+	@api path /api/*
+	handle @api {
+		reverse_proxy {$BACKEND:127.0.0.1:3000}
+	}
+
+	@admin path /admin /admin/*
+	handle @admin {
+		reverse_proxy {$BACKEND:127.0.0.1:3000}
+	}
+
+	@optimizedUploads path_regexp optimized ^/uploads/.+-[0-9]+\.(webp|avif)$
+	handle @optimizedUploads {
+		root * {$UPLOADS_ROOT}
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+
+	@uploads path /uploads/*
+	handle @uploads {
+		reverse_proxy {$BACKEND:127.0.0.1:3000}
+	}
+
+	@menu path /menu
+	rewrite @menu /pages/menu.html
+	@events path /events
+	rewrite @events /pages/events.html
+	@contact path /contact
+	rewrite @contact /pages/contact.html
+	@privacy path /privacy
+	rewrite @privacy /pages/privacy.html
+	@cookies path /cookies
+	rewrite @cookies /pages/cookies.html
+	@terms path /terms
+	rewrite @terms /pages/terms.html
+
+	@html path / *.html /pages/*.html /menu /events /contact /privacy /cookies /terms
+	header @html Cache-Control "no-cache"
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	file_server
+}

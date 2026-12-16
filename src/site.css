@@ -663,3 +663,43 @@ section[id]{scroll-margin-top:72px}
 .ab-social{background:rgba(24,23,20,.06);border-radius:8px}
 .ab-foot{background:rgba(244,239,230,.08);border-radius:8px}
 .menu-item:hover{background:transparent}   /* the shared highlight replaces the per-row hover tint */
+
+/* ── Our story ── */
+.story-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:start}
+@media(min-width:1024px){.story-grid{grid-template-columns:1fr 1.35fr;gap:80px}}
+.story-copy p{font-family:'Inter','Inter Fallback',Arial,sans-serif;font-size:15px;line-height:1.9;color:rgba(24,23,20,.66);font-weight:300}
+.story-copy p + p{margin-top:18px}
+.story-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(24,23,20,.1);font-family:'Inter','Inter Fallback',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.story-links a{color:#181714;text-decoration:none;border-bottom:1px solid rgba(184,147,90,.55);padding-bottom:3px}
+.story-links a:hover{color:#4D6B48;border-color:#4D6B48}
+.story-links span{color:rgba(24,23,20,.25)}
+
+/* ── Static menu fallback (replaced by JS when API responds) ── */
+.menu-static-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 42px}
+.menu-static-block h3{font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-size:23px;font-weight:500;color:#F4EFE6;margin-bottom:14px;letter-spacing:.01em}
+.menu-static-block ul{list-style:none}
+.menu-static-block li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(244,239,230,.08);font-family:'Inter','Inter Fallback',Arial,sans-serif;font-size:12px;font-weight:300;color:rgba(244,239,230,.58)}
+.menu-static-block li:last-child{border-bottom:none}
+.menu-static-block li span:last-child{color:#B8935A;white-space:nowrap}
+.menu-static-more{margin-top:34px;font-family:'Inter','Inter Fallback',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.menu-static-more a{color:#B8935A;text-decoration:none;border-bottom:1px solid rgba(184,147,90,.45);padding-bottom:4px}
+.menu-static-more a:hover{color:#F4EFE6;border-color:#F4EFE6}
+@media(max-width:900px){.menu-static-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}}
+@media(max-width:560px){.menu-static-grid{grid-template-columns:1fr;gap:24px}}
+
+/* ── Homepage FAQ ── */
+.faq-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.faq-home-item{background:#FDFCF9;border:1px solid rgba(24,23,20,.09);border-radius:6px;padding:26px 28px;box-shadow:0 1px 2px rgba(24,23,20,.03),0 12px 32px -24px rgba(24,23,20,.2)}
+.faq-home-item h3{font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-size:22px;font-weight:500;line-height:1.25;color:#181714;margin-bottom:10px;letter-spacing:-.005em}
+.faq-home-item p{font-family:'Inter','Inter Fallback',Arial,sans-serif;font-size:13.5px;line-height:1.8;color:rgba(24,23,20,.62);font-weight:300}
+.faq-home-item a{color:#3a5136;text-decoration:underline;text-underline-offset:3px}
+.faq-home-item a:hover{color:#181714}
+@media(max-width:700px){.faq-home-grid{grid-template-columns:1fr}.faq-home-item{padding:22px 20px}}
+
+/* ── Google preferred source (footer) ── */
+.pref-src{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:38px;padding:22px 0;border-top:1px solid rgba(244,239,230,.1);border-bottom:1px solid rgba(244,239,230,.1)}
+.pref-src-title{font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-size:21px;color:#F4EFE6;line-height:1.3}
+.pref-src-fallback{font-family:'Inter','Inter Fallback',Arial,sans-serif;font-size:12px;color:rgba(244,239,230,.65);text-decoration:underline;text-underline-offset:3px}
+.pref-src-fallback:hover{color:#B8935A}
+google-add-preferred-source-btn{display:inline-block;max-width:100%}
+@media(max-width:600px){.pref-src{flex-direction:column;align-items:flex-start}}

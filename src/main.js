@@ -350,7 +350,7 @@ async function loadAboutPhoto(){
   // Insert real image
   const existing = wrap.querySelector('.about-real-img');
   if(existing){ existing.src = photo.url; return; }
-  wrap.insertAdjacentHTML('beforeend', responsiveImageMarkup(photo.url, 'Erlbrew Café interior', 'about-real-img', 800, 1000, '(max-width: 700px) 90vw, 40vw'));
+  wrap.insertAdjacentHTML('beforeend', responsiveImageMarkup(photo.url, 'Interior of Erlbrew Cafe in Kawit, Cavite', 'about-real-img', 800, 1000, '(max-width: 700px) 90vw, 40vw'));
 }
 
 /* ── Hours loader — fetches from API ───────────────────── */
@@ -358,7 +358,7 @@ async function loadHours(){
   const container = document.getElementById('hours-container');
   if(!container) return;
   const fallback = () => {
-    container.innerHTML = '<p class="font-sans text-[13px] text-ink-40 leading-relaxed py-4 font-light">Our latest opening hours are on our <a href="https://www.google.com/maps/place/Erlbrew+Cafe/@14.4102928,120.8984602,17z" target="_blank" rel="noopener" class="text-sage hover:text-ink underline underline-offset-2">Google listing</a> — or message us on <a href="https://instagram.com/erlbrewcafe" target="_blank" rel="noopener" class="text-sage hover:text-ink underline underline-offset-2">Instagram</a>.</p>';
+    container.innerHTML = '<div class="hr-row"><span class="text-ink-40 font-sans font-light">Monday – Sunday</span><span class="text-ink font-sans font-medium">8:00 AM – 9:00 PM</span></div>';
   };
   let hours = [];
   try {
@@ -644,7 +644,7 @@ async function loadSeasonal(limit = 3){
             <span class="sp-corner tl"></span>
             <span class="sp-corner tr"></span>
             ${safeUrl(it.image_url)
-              ? responsiveImageMarkup(it.image_url, it.name, '', 800, 1000, '(max-width: 700px) 90vw, 40vw')
+              ? responsiveImageMarkup(it.image_url, it.name + ' — seasonal item at Erlbrew Cafe', '', 800, 1000, '(max-width: 700px) 90vw, 40vw')
               : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px">🍰</div>`}
             <span class="sp-sweep"></span>
           </div>
@@ -679,7 +679,7 @@ async function loadSeasonal(limit = 3){
         <div class="seasonal-img">\
           <span class="seasonal-badge">Seasonal</span>\
           ${it.price != null ? `<span class="seasonal-price-tag">₱${it.price}</span>` : ''}\
-          ${safeUrl(it.image_url) ? responsiveImageMarkup(it.image_url, it.name, '', 800, 600, '(max-width: 700px) 90vw, 30vw') : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px">🍰</div>`}\
+          ${safeUrl(it.image_url) ? responsiveImageMarkup(it.image_url, it.name + ' — seasonal item at Erlbrew Cafe', '', 800, 600, '(max-width: 700px) 90vw, 30vw') : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px">🍰</div>`}\
         </div>\
         <div class="seasonal-body">\
           <h3 class="seasonal-title">${escHtml(it.name)}</h3>\

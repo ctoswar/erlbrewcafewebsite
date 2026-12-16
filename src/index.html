@@ -24,47 +24,68 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CafeOrCoffeeShop",
-  "@id": "https://erlbrewcafe.page/#cafe",
-  "name": "Erlbrew Cafe",
-  "alternateName": "Erlbrew Café",
-  "slogan": "Where every cup tells a story",
-  "description": "Specialty coffee, matcha, pastries and a mobile coffee cart for events in San Sebastian, Kawit, Cavite.",
-  "url": "https://erlbrewcafe.page/",
-  "telephone": "+639273300854",
-  "email": "erlbrewcafe@gmail.com",
-  "image": ["https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"],
-  "logo": "https://erlbrewcafe.page/og/erlbrew-logo-official.jpg",
-  "priceRange": "₱₱",
-  "currenciesAccepted": "PHP",
-  "servesCuisine": ["Coffee", "Matcha", "Pastries", "Sandwiches"],
-  "foundingDate": "2026",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian",
-    "addressLocality": "Kawit",
-    "addressRegion": "Cavite",
-    "postalCode": "4104",
-    "addressCountry": "PH"
-  },
-  "geo": {"@type": "GeoCoordinates", "latitude": 14.4102928, "longitude": 120.9010351},
-  "hasMap": "https://maps.app.goo.gl/y28C4qq5ym1svb9Y7",
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    "opens": "08:00",
-    "closes": "21:00"
-  }],
-  "sameAs": [
-    "https://www.facebook.com/profile.php?id=61590518994157",
-    "https://instagram.com/erlbrewcafe",
-    "https://www.threads.com/@erlbrewcafe",
-    "https://maps.app.goo.gl/y28C4qq5ym1svb9Y7"
-  ],
-  "hasMenu": "https://erlbrewcafe.page/menu",
-  "areaServed": [
-    {"@type": "City", "name": "Kawit"},
-    {"@type": "AdministrativeArea", "name": "Cavite"}
+  "@graph": [
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://erlbrewcafe.page/#cafe",
+      "name": "Erlbrew Cafe",
+      "alternateName": "Erlbrew Café",
+      "slogan": "Where every cup tells a story",
+      "description": "Specialty coffee, matcha, croffles and pastries in Kawit, Cavite, with a mobile coffee cart for weddings, birthdays and events.",
+      "url": "https://erlbrewcafe.page/",
+      "image": ["https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"],
+      "logo": "https://erlbrewcafe.page/og/erlbrew-logo-official.jpg",
+      "openingHours": "Mo-Su 08:00-21:00",
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "08:00",
+        "closes": "21:00"
+      }],
+      "hasMenu": "https://erlbrewcafe.page/menu",
+      "hasMap": "https://maps.app.goo.gl/y28C4qq5ym1svb9Y7?g_st=ic",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61590518994157",
+        "https://instagram.com/erlbrewcafe",
+        "https://www.threads.com/@erlbrewcafe"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "TODO: add street address",
+        "addressLocality": "TODO: add city or municipality",
+        "addressRegion": "TODO: add province or region",
+        "postalCode": "TODO: add postal code",
+        "addressCountry": "PH"
+      },
+      "telephone": "TODO: add telephone number",
+      "priceRange": "TODO: add price range"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://erlbrewcafe.page/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What time does Erlbrew Cafe open?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Erlbrew Cafe is open daily from 8:00 AM to 9:00 PM."}
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Erlbrew Cafe?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Erlbrew Cafe is in Kawit, Cavite. Find us on Google Maps."}
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I see the menu?",
+          "acceptedAnswer": {"@type": "Answer", "text": "You can see the full menu, with prices, on the Erlbrew Cafe menu page."}
+        },
+        {
+          "@type": "Question",
+          "name": "Do you host events like birthdays and weddings?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Erlbrew Cafe has a mobile coffee cart for weddings, birthdays, company gatherings, markets and private parties. Visit the events page for details."}
+        }
+      ]
+    }
   ]
 }
 </script>
@@ -131,6 +152,7 @@
   try{if(new URLSearchParams(location.search).has('capture'))document.documentElement.classList.add('capture-mode')}catch(e){}
 </script>
 <link rel="stylesheet" href="/site.css"/>
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><span class="splash-mark">Erlbrew</span></div>
@@ -408,6 +430,40 @@
 
 
 <!-- ╔══════════════════════════════════════════════╗
+     ║  OUR STORY                                   ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="story" class="py-28 bg-cream relative">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="story-grid">
+      <div class="reveal">
+        <p class="sec-label mb-3">Our story</p>
+        <div class="w-10 h-px bg-gold/50 mb-8"></div>
+        <h2 class="font-display text-4xl lg:text-5xl font-light text-ink leading-[1.1] tracking-tight">Where every cup tells a story.</h2>
+        <p class="font-jp text-sm text-gold/50 tracking-[.25em] mt-6">私たちの物語</p>
+      </div>
+      <div class="story-copy reveal-r">
+        <p>
+          Erlbrew Cafe is a small coffee shop in Kawit, Cavite, built around a simple belief: every cup should mean something. We opened our doors in 2026 with a menu that moves between the precision of Italian espresso and the quiet craft of Japanese matcha — two traditions that ask us to slow down and pay attention.
+        </p>
+        <p>
+          “Where every cup tells a story” isn't just a line on our wall. It's how we think about everything we serve: the coffee behind the shot, the matcha whisked to order, the pastries shared at a table, and the people who gather here. Some stories are a quiet morning alone. Others are a wedding, a birthday, or a team celebration with our mobile coffee cart.
+        </p>
+        <p>
+          We're open daily from 8:00 AM to 9:00 PM in Kawit, Cavite. Come for a cup, stay for the story.
+        </p>
+        <!-- TODO: Add Erlbrew's founder name(s), how the cafe began, and any coffee/roastery sourcing details once confirmed. Do not invent these. -->
+        <div class="story-links">
+          <a href="/menu">Explore the full menu</a>
+          <span aria-hidden="true">·</span>
+          <a href="/events">Bring the coffee cart to your event</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
      ║  MENU                                        ║
      ╚══════════════════════════════════════════════╝ -->
 <section id="menu" class="py-28 bg-ink relative overflow-hidden">
@@ -438,9 +494,69 @@
     <!-- Gold divider -->
     <div class="h-line mb-10 reveal"></div>
 
-    <!-- Menu panels rendered by JS -->
+    <!-- Menu panels are enhanced by JS; this static list keeps the menu as crawlable text. -->
     <div id="menu-grid" class="reveal">
-      <p class="text-paper/40 text-sm py-8 text-center font-light">Hot coffee, iced coffee, matcha, fruit soda, croffles and pastries. <a href="/menu" class="text-gold underline underline-offset-4">See the full menu and prices.</a></p>
+      <div class="menu-static">
+        <div class="menu-static-grid">
+          <div class="menu-static-block">
+            <h3>Hot Coffee</h3>
+            <ul>
+              <li><span>Americano 8oz</span><span>₱69</span></li>
+              <li><span>Café Latte 8oz</span><span>₱109</span></li>
+              <li><span>Cappuccino 8oz</span><span>₱109</span></li>
+              <li><span>Spanish Latte 8oz</span><span>₱109</span></li>
+              <li><span>Matcha Latte 8oz</span><span>₱119</span></li>
+            </ul>
+          </div>
+          <div class="menu-static-block">
+            <h3>Iced Coffee</h3>
+            <ul>
+              <li><span>Iced Americano</span><span>₱99</span></li>
+              <li><span>Iced Latte</span><span>₱119</span></li>
+              <li><span>Iced Spanish Latte</span><span>₱149</span></li>
+              <li><span>Iced Caramel Macchiato</span><span>₱149</span></li>
+              <li><span>Iced Dirty Matcha Latte</span><span>₱149</span></li>
+            </ul>
+          </div>
+          <div class="menu-static-block">
+            <h3>Non-Coffee</h3>
+            <ul>
+              <li><span>Matcha Latte 16oz</span><span>₱149</span></li>
+              <li><span>Matcha Strawberry 16oz</span><span>₱159</span></li>
+              <li><span>Matcha Blueberry 16oz</span><span>₱159</span></li>
+              <li><span>Dark Choco 16oz</span><span>₱169</span></li>
+            </ul>
+          </div>
+          <div class="menu-static-block">
+            <h3>Ice Blended</h3>
+            <ul>
+              <li><span>Chocolate 16oz</span><span>₱159</span></li>
+              <li><span>Mocha 16oz</span><span>₱159</span></li>
+              <li><span>Matcha 16oz</span><span>₱159</span></li>
+              <li><span>Java Chip 16oz</span><span>₱159</span></li>
+            </ul>
+          </div>
+          <div class="menu-static-block">
+            <h3>Fruit Soda</h3>
+            <ul>
+              <li><span>Strawberry</span><span>₱129</span></li>
+              <li><span>Lychee</span><span>₱129</span></li>
+              <li><span>Blueberry</span><span>₱129</span></li>
+              <li><span>Lemon</span><span>₱129</span></li>
+            </ul>
+          </div>
+          <div class="menu-static-block">
+            <h3>Pastries &amp; Food</h3>
+            <ul>
+              <li><span>Croissant</span><span>₱110</span></li>
+              <li><span>Choco Banana</span><span>₱129</span></li>
+              <li><span>Banana Caramel Croffles</span><span>₱139</span></li>
+              <li><span>Biscoff Croffles</span><span>₱149</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="menu-static-more"><a href="/menu">See the full menu and prices</a></p>
+      </div>
     </div>
 
     <!-- Bottom motif -->
@@ -703,6 +819,43 @@
 
 
 <!-- ╔══════════════════════════════════════════════╗
+     ║  FAQ                                         ║
+     ╚══════════════════════════════════════════════╝ -->
+<section id="faq" class="py-28 bg-paper relative">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="sec-label mb-3">Good to know</p>
+        <h2 class="font-display text-4xl lg:text-5xl font-light text-ink leading-[1.1] tracking-tight">Frequently asked questions</h2>
+      </div>
+      <p class="font-jp text-sm text-gold/50 tracking-[.25em]">よくある質問</p>
+    </div>
+    <!-- Answers below match the FAQPage JSON-LD in <head>. Update both together. -->
+    <!-- TODO: Add FAQ entries for Wi-Fi availability, parking, payment methods and pickup once confirmed. -->
+    <div class="faq-home-grid">
+      <article class="faq-home-item">
+        <h3>What time does Erlbrew Cafe open?</h3>
+        <p>Erlbrew Cafe is open daily from 8:00 AM to 9:00 PM.</p>
+      </article>
+      <article class="faq-home-item">
+        <h3>Where is Erlbrew Cafe?</h3>
+        <!-- TODO: Add the street address to this answer once confirmed. -->
+        <p>Erlbrew Cafe is in Kawit, Cavite. <a href="https://maps.app.goo.gl/y28C4qq5ym1svb9Y7?g_st=ic" target="_blank" rel="noopener">Find us on Google Maps</a>.</p>
+      </article>
+      <article class="faq-home-item">
+        <h3>Where can I see the menu?</h3>
+        <p>You can see the full menu, with prices, on the <a href="/menu">Erlbrew Cafe menu page</a>.</p>
+      </article>
+      <article class="faq-home-item">
+        <h3>Do you host events like birthdays and weddings?</h3>
+        <p>Yes. Erlbrew Cafe has a mobile coffee cart for weddings, birthdays, company gatherings, markets and private parties. Visit the <a href="/events">events page</a> for details.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════╗
      ║  VISIT                                       ║
      ╚══════════════════════════════════════════════╝ -->
 <section id="visit" class="py-28 bg-cream relative">
@@ -876,6 +1029,12 @@
           <a href="https://www.threads.com/@erlbrewcafe" target="_blank" rel="noopener" class="font-sans text-[11px] text-paper/30 hover:text-paper/70 transition-colors no-underline tracking-wide">Threads</a>
         </div>
       </div>
+    </div>
+
+    <div class="pref-src">
+      <p class="pref-src-title">Enjoy Erlbrew? Add us as a preferred source on Google.</p>
+      <div google-add-preferred-source-btn data-theme="light"></div>
+      <a class="pref-src-fallback" href="https://www.google.com/preferences/source?q=erlbrewcafe.page" target="_blank" rel="noopener">Add Erlbrew Cafe on Google</a>
     </div>
 
     <div class="pt-8">

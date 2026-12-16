@@ -57,12 +57,6 @@ function initHero3D(){
   let DPR = Math.min(DEVICE_DPR, mobile ? 1 : 1.5);
   renderer.setPixelRatio(DPR);
 
-  /* The poster is rendered at one of these fixed design ratios. The canvas uses
-     the same intrinsic ratio and object-fit:cover, so poster and live scene line
-     up pixel for pixel at every viewport, then crop identically. */
-  const DESIGN_W = mobile ? 800 : 1600;
-  const DESIGN_H = mobile ? 1400 : 1000;
-
   const FOV = 38, CAM_Z = 56;
   const scene  = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x000000, 0.0042);          // far things sink into the dark
@@ -323,10 +317,15 @@ function initHero3D(){
     composer.setPixelRatio(DPR); composer.setSize(CW, CH);
   }
   function fit(){
-    CW = DESIGN_W; CH = DESIGN_H;
+    /* Use the real hero box. Locking the scene to a poster design ratio changed
+       the composition on wide screens and blew the moon up to full height. */
+    CW = hero.clientWidth || window.innerWidth;
+    CH = hero.clientHeight || window.innerHeight;
     resizeBuffers();
     camera.aspect = CW / CH; camera.updateProjectionMatrix();
-    wide = spanHAt(0) * camera.aspect >= 72;
+    /* Landscape gets the moon on the right at a readable size. Portrait and
+       narrow windows keep the larger centered moon. */
+    wide = camera.aspect >= 1.5;
 
     const at = (o, xf, yf, z) => { const h = spanHAt(z), w = h * camera.aspect; o.position.set((xf - .5) * w, (.5 - yf) * h, z); return { h, w }; };
     const mx = wide ? .70 : .5, my = wide ? .46 : .55;

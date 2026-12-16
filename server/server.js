@@ -43,7 +43,8 @@ app.use(helmet({
       // cdn.jsdelivr.net serves the motion stack (Lenis · GSAP ScrollTrigger · Three.js)
       // static.cloudflareinsights.com serves the Cloudflare Web Analytics beacon,
       // which Cloudflare injects at the edge on every page.
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://static.cloudflareinsights.com'],
+      // news.google.com serves the Google preferred-source button script.
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://static.cloudflareinsights.com', 'https://news.google.com'],
       frameSrc: ["'self'", 'https://www.google.com'],
     },
   },

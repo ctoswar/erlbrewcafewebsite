@@ -31,6 +31,7 @@ WORKDIR /build
 COPY package.json package-lock.json ./
 RUN npm ci
 
+COPY tsconfig.json ./
 COPY src ./src
 COPY vite.config.js ./
 COPY scripts/optimize-images.js ./scripts/

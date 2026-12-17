@@ -59,8 +59,17 @@ export function MenuCategorySection({
             <h2 id={`${category.id}-title`} className="rf-section-title">
               {category.title}
             </h2>
-            <p className="menu-section__desc">{category.description}</p>
-            <span className="menu-section__meta">{category.meta}</span>
+            {category.ja ? (
+              <span className="menu-section__ja" lang="ja">
+                {category.ja}
+              </span>
+            ) : null}
+            {category.description ? (
+              <p className="menu-section__desc">{category.description}</p>
+            ) : null}
+            {category.meta ? (
+              <span className="menu-section__meta">{category.meta}</span>
+            ) : null}
           </Reveal>
         </div>
 
@@ -85,7 +94,7 @@ export function MenuCategorySection({
             <AnimatePresence initial={false} mode="popLayout">
               {category.items.map((item) => (
                 <m.li
-                  key={item.name}
+                  key={item.id}
                   className="menu-row"
                   layout="position"
                   variants={reduce ? menuRowReduced : menuRow}
@@ -119,16 +128,26 @@ export function MenuCategorySection({
                     </div>
 
                     <span className="menu-row__prices">
-                      {item.prices.map((price, priceIndex) => (
-                        <span className="menu-row__price" key={priceIndex}>
-                          {category.sizes?.[priceIndex] ? (
-                            <span className="rf-visually-hidden">
-                              {category.sizes[priceIndex]}{' '}
-                            </span>
-                          ) : null}
-                          {formatPeso(price)}
-                        </span>
-                      ))}
+                      {item.prices.map((price, priceIndex) =>
+                        price === null ? (
+                          <span
+                            className="menu-row__price menu-row__price--empty"
+                            key={priceIndex}
+                            aria-hidden="true"
+                          >
+                            —
+                          </span>
+                        ) : (
+                          <span className="menu-row__price" key={priceIndex}>
+                            {category.sizes?.[priceIndex] ? (
+                              <span className="rf-visually-hidden">
+                                {category.sizes[priceIndex]}{' '}
+                              </span>
+                            ) : null}
+                            {formatPeso(price)}
+                          </span>
+                        ),
+                      )}
                     </span>
                   </div>
                 </m.li>

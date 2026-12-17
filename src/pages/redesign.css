@@ -1144,6 +1144,16 @@ picture {
   letter-spacing: -0.015em;
 }
 
+.menu-section__ja {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  color: var(--rf-gold-ink);
+}
+
 .menu-section__desc {
   max-width: 32ch;
   margin-top: 14px;
@@ -1339,6 +1349,11 @@ picture {
 
 .menu-row:hover .menu-row__price {
   color: var(--rf-gold-ink);
+}
+
+.menu-row__price--empty,
+.menu-row:hover .menu-row__price--empty {
+  color: var(--rf-line-strong);
 }
 
 /* Empty search state */

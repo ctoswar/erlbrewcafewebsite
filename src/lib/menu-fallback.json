@@ -1,0 +1,426 @@
+[
+  {
+    "id": 1,
+    "cat": "Hot Coffee",
+    "ja": "ホットコーヒー",
+    "items": [
+      {
+        "id": 1,
+        "name": "Americano 8oz",
+        "price": 99
+      },
+      {
+        "id": 2,
+        "name": "Americano 12oz",
+        "price": 129
+      },
+      {
+        "id": 3,
+        "name": "Dark Mocha 8oz",
+        "price": 139
+      },
+      {
+        "id": 4,
+        "name": "Dark Mocha 12oz",
+        "price": 169
+      },
+      {
+        "id": 5,
+        "name": "Café Latte 8oz",
+        "price": 109
+      },
+      {
+        "id": 6,
+        "name": "Café Latte 12oz",
+        "price": 139
+      },
+      {
+        "id": 7,
+        "name": "Cappuccino 8oz",
+        "price": 109
+      },
+      {
+        "id": 8,
+        "name": "Cappuccino 12oz",
+        "price": 139
+      },
+      {
+        "id": 9,
+        "name": "Hot Mocha 8oz",
+        "price": 135
+      },
+      {
+        "id": 10,
+        "name": "Hot Mocha 12oz",
+        "price": 165
+      },
+      {
+        "id": 11,
+        "name": "Chocolate 8oz",
+        "price": 119
+      },
+      {
+        "id": 12,
+        "name": "Chocolate 12oz",
+        "price": 149
+      },
+      {
+        "id": 13,
+        "name": "White Chocolate Mocha 8oz",
+        "price": 129
+      },
+      {
+        "id": 14,
+        "name": "White Chocolate Mocha 12oz",
+        "price": 159
+      },
+      {
+        "id": 15,
+        "name": "Matcha Latte 8oz",
+        "price": 119
+      },
+      {
+        "id": 16,
+        "name": "Matcha Latte 12oz",
+        "price": 149
+      },
+      {
+        "id": 17,
+        "name": "Spanish Latte 8oz",
+        "price": 119
+      },
+      {
+        "id": 18,
+        "name": "Spanish Latte 12oz",
+        "price": 149
+      },
+      {
+        "id": 19,
+        "name": "Hazelnut Flavored Latte 8oz",
+        "price": 129
+      },
+      {
+        "id": 20,
+        "name": "Hazelnut Flavored Latte 12oz",
+        "price": 149
+      },
+      {
+        "id": 21,
+        "name": "Vanilla Flavored Latte 8oz",
+        "price": 129
+      },
+      {
+        "id": 22,
+        "name": "Vanilla Flavored Latte 12oz",
+        "price": 149
+      },
+      {
+        "id": 23,
+        "name": "Caramel Flavored Latte 8oz",
+        "price": 129
+      },
+      {
+        "id": 24,
+        "name": "Caramel Flavored Latte 12oz",
+        "price": 149
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "cat": "Iced Coffee",
+    "ja": "アイスコーヒー",
+    "items": [
+      {
+        "id": 25,
+        "name": "Iced Americano",
+        "price": 139
+      },
+      {
+        "id": 26,
+        "name": "Iced Latte",
+        "price": 149
+      },
+      {
+        "id": 27,
+        "name": "Iced Flavored Latte",
+        "price": 159
+      },
+      {
+        "id": 28,
+        "name": "Iced Salted Caramel Latte",
+        "price": 159
+      },
+      {
+        "id": 29,
+        "name": "Iced White Chocolate Mocha",
+        "price": 169
+      },
+      {
+        "id": 30,
+        "name": "Iced Dark Chocolate Mocha",
+        "price": 169
+      },
+      {
+        "id": 31,
+        "name": "Iced Spanish Latte",
+        "price": 159
+      },
+      {
+        "id": 32,
+        "name": "Iced Caramel Macchiato",
+        "price": 159
+      },
+      {
+        "id": 33,
+        "name": "Iced Dirty Matcha Latte",
+        "price": 159
+      },
+      {
+        "id": 34,
+        "name": "Iced Coconut Americano",
+        "price": 149
+      },
+      {
+        "id": 71,
+        "name": "Iced Crème Brûlée",
+        "price": 189
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "cat": "Non-Coffee",
+    "ja": "ノンコーヒー",
+    "items": [
+      {
+        "id": 35,
+        "name": "Dark Choco 16oz",
+        "price": 165
+      },
+      {
+        "id": 36,
+        "name": "Matcha Latte 16oz",
+        "price": 159
+      },
+      {
+        "id": 37,
+        "name": "Matcha Strawberry 16oz",
+        "price": 169
+      },
+      {
+        "id": 38,
+        "name": "Matcha Blueberry 16oz",
+        "price": 169
+      },
+      {
+        "id": 39,
+        "name": "Iced Blueberry Cream 16oz",
+        "price": 149
+      },
+      {
+        "id": 40,
+        "name": "Iced Strawberry Cream 16oz",
+        "price": 149
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "cat": "Ice Blended",
+    "ja": "アイスブレンド",
+    "items": [
+      {
+        "id": 41,
+        "name": "Chocolate 16oz",
+        "price": 189
+      },
+      {
+        "id": 42,
+        "name": "Chocolate 22oz",
+        "price": 199
+      },
+      {
+        "id": 43,
+        "name": "Mocha 16oz",
+        "price": 189
+      },
+      {
+        "id": 44,
+        "name": "Mocha 22oz",
+        "price": 199
+      },
+      {
+        "id": 45,
+        "name": "Matcha 16oz",
+        "price": 189
+      },
+      {
+        "id": 46,
+        "name": "Matcha 22oz",
+        "price": 199
+      },
+      {
+        "id": 47,
+        "name": "Caramel 16oz",
+        "price": 189
+      },
+      {
+        "id": 48,
+        "name": "Caramel 22oz",
+        "price": 199
+      },
+      {
+        "id": 49,
+        "name": "Java Chip 16oz",
+        "price": 189
+      },
+      {
+        "id": 50,
+        "name": "Java Chip 22oz",
+        "price": 199
+      },
+      {
+        "id": 51,
+        "name": "Strawberry Cream 16oz",
+        "price": 189
+      },
+      {
+        "id": 52,
+        "name": "Strawberry cream 22oz",
+        "price": 199
+      },
+      {
+        "id": 53,
+        "name": "Blueberry Cream 16oz",
+        "price": 189
+      },
+      {
+        "id": 54,
+        "name": "Blueberry Cream 22oz",
+        "price": 199
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "cat": "Fruit Soda",
+    "ja": "フルーツソーダ",
+    "items": [
+      {
+        "id": 55,
+        "name": "FS Strawberry",
+        "price": 129
+      },
+      {
+        "id": 56,
+        "name": "FS Lychee",
+        "price": 129
+      },
+      {
+        "id": 57,
+        "name": "FS Blueberry",
+        "price": 129
+      },
+      {
+        "id": 58,
+        "name": "FS Lemon",
+        "price": 129
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "cat": "Pastries & Food",
+    "ja": "ペストリー",
+    "items": [
+      {
+        "id": 61,
+        "name": "Ensaymada",
+        "price": 90
+      },
+      {
+        "id": 62,
+        "name": "Chicken Sandwich",
+        "price": 45
+      },
+      {
+        "id": 63,
+        "name": "Croissant",
+        "price": 110
+      },
+      {
+        "id": 64,
+        "name": "Choco Banana",
+        "price": 129
+      },
+      {
+        "id": 65,
+        "name": "Banana Caramel Croffles",
+        "price": 139
+      },
+      {
+        "id": 66,
+        "name": "Strawberry Cream Croffles",
+        "price": 119
+      },
+      {
+        "id": 67,
+        "name": "S'mores Croffles",
+        "price": 139
+      },
+      {
+        "id": 68,
+        "name": "Choco Oreo Croffles",
+        "price": 139
+      },
+      {
+        "id": 69,
+        "name": "Chocolate Strawberry Cream Croffles",
+        "price": 129
+      },
+      {
+        "id": 70,
+        "name": "Biscoff Croffles",
+        "price": 149
+      },
+      {
+        "id": 73,
+        "name": "Nachos + 12 OZ Fruit Soda",
+        "price": 179
+      },
+      {
+        "id": 74,
+        "name": "Flavored Fries",
+        "price": 110
+      },
+      {
+        "id": 75,
+        "name": "Fries Overload",
+        "price": 239
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "cat": "Signature Coffee",
+    "ja": "シグネチャーコーヒー",
+    "items": [
+      {
+        "id": 72,
+        "name": "Iced Crème Brûlée",
+        "price": 189
+      },
+      {
+        "id": 76,
+        "name": "Iced Biscof Latte",
+        "price": 189
+      },
+      {
+        "id": 77,
+        "name": "Iced Pistachio Latte",
+        "price": 199
+      }
+    ]
+  }
+]

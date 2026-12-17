@@ -15,10 +15,11 @@ import {
   fadeUp,
   fadeOnly,
 } from '../motion';
-import { MENU_CATEGORIES, PHOTOS, type PhotoSource } from '../lib/menu';
+import { PHOTOS, findHeroDrink, formatPeso, type PhotoSource } from '../lib/menu';
 import { SITE } from '../lib/site';
 import { usePointerFine } from '../hooks/useSite';
 import { useParallax } from '../hooks/useParallax';
+import { useMenu } from '../hooks/useMenu';
 import { PageShell } from '../components/PageShell';
 import { Eyebrow } from '../components/Eyebrow';
 import { SplitHeading } from '../components/SplitHeading';
@@ -70,8 +71,10 @@ export function MenuPage() {
   const finePointer = usePointerFine();
   const showPreview = finePointer && !reduce;
 
+  const categories = useMenu();
+
   const [query, setQuery] = useState('');
-  const [activeId, setActiveId] = useState(MENU_CATEGORIES[0].id);
+  const [activeId, setActiveId] = useState(() => categories[0]?.id ?? '');
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ photo: PhotoSource; label: string } | null>(null);
 
@@ -89,13 +92,15 @@ export function MenuPage() {
   const isFiltering = normalizedQuery.length > 0;
 
   const totalItems = useMemo(
-    () => MENU_CATEGORIES.reduce((sum, category) => sum + category.items.length, 0),
-    [],
+    () => categories.reduce((sum, category) => sum + category.items.length, 0),
+    [categories],
   );
 
+  const heroDrink = useMemo(() => findHeroDrink(categories), [categories]);
+
   const filtered = useMemo(() => {
-    if (!normalizedQuery) return MENU_CATEGORIES;
-    return MENU_CATEGORIES.map((category) => {
+    if (!normalizedQuery) return categories;
+    return categories.map((category) => {
       const categoryMatch =
         category.title.toLowerCase().includes(normalizedQuery) ||
         category.label.toLowerCase().includes(normalizedQuery);
@@ -108,7 +113,7 @@ export function MenuPage() {
           );
       return { ...category, items };
     }).filter((category) => category.items.length > 0);
-  }, [normalizedQuery]);
+  }, [categories, normalizedQuery]);
 
   const totalMatches = useMemo(
     () => filtered.reduce((sum, category) => sum + category.items.length, 0),
@@ -127,8 +132,15 @@ export function MenuPage() {
     (id: string) => {
       const target = document.getElementById(id);
       if (!target) return;
-      const top =
-        window.scrollY + target.getBoundingClientRect().top - getStickyOffset() - 16;
+      // Offset chains give the final layout position even while Motion is still
+      // animating a layout reflow (e.g. clearing a search mid-transition).
+      let layoutTop = 0;
+      let node: HTMLElement | null = target;
+      while (node) {
+        layoutTop += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      const top = layoutTop - getStickyOffset() - 16;
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
     },
     [getStickyOffset, reduce],
@@ -159,6 +171,16 @@ export function MenuPage() {
   }, [normalizedQuery]);
 
   useEffect(() => {
+    if (categories.length === 0) {
+      if (activeId !== '') setActiveId('');
+      return;
+    }
+    if (!categories.some((category) => category.id === activeId)) {
+      setActiveId(categories[0].id);
+    }
+  }, [categories, activeId]);
+
+  useEffect(() => {
     if (!isFiltering || filtered.length === 0) return;
     if (!filtered.some((category) => category.id === activeId)) {
       setActiveId(filtered[0].id);
@@ -167,17 +189,17 @@ export function MenuPage() {
 
   useEffect(() => {
     const update = () => {
-      if (normalizedQuery) return;
+      if (normalizedQuery || categories.length === 0) return;
       const probe = getStickyOffset() + 56;
-      let current = MENU_CATEGORIES[0].id;
-      for (const category of MENU_CATEGORIES) {
+      let current = categories[0].id;
+      for (const category of categories) {
         const node = document.getElementById(category.id);
         if (!node) continue;
         if (node.getBoundingClientRect().top <= probe) current = category.id;
       }
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) current = MENU_CATEGORIES[MENU_CATEGORIES.length - 1].id;
+      if (atBottom) current = categories[categories.length - 1].id;
       setActiveId((previous) => (previous === current ? previous : current));
     };
 
@@ -188,7 +210,7 @@ export function MenuPage() {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [normalizedQuery, getStickyOffset]);
+  }, [categories, normalizedQuery, getStickyOffset]);
 
   useEffect(() => {
     const container = chipsRef.current;
@@ -322,7 +344,15 @@ export function MenuPage() {
                   />
                 </div>
                 <span className="menu-hero__caption">
-                  Matcha Latte <span aria-hidden="true">·</span> ₱149
+                  {heroDrink ? (
+                    <>
+                      {heroDrink.label} <span aria-hidden="true">·</span>{' '}
+                      {heroDrink.from ? 'from ' : ''}
+                      {formatPeso(heroDrink.price)}
+                    </>
+                  ) : (
+                    'Matcha Latte'
+                  )}
                 </span>
               </m.div>
             </m.div>
@@ -333,7 +363,7 @@ export function MenuPage() {
       <div className="menu-toolbar" ref={toolbarRef}>
         <div className="rf-wrap menu-toolbar__inner">
           <nav className="menu-tabs" aria-label="Menu categories" ref={chipsRef}>
-            {MENU_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const active = category.id === activeId;
               return (
                 <a
@@ -412,7 +442,7 @@ export function MenuPage() {
               <MenuCategorySection
                 key={category.id}
                 category={category}
-                index={MENU_CATEGORIES.findIndex((entry) => entry.id === category.id)}
+                index={categories.findIndex((entry) => entry.id === category.id)}
                 onRowEnter={handleRowEnter}
                 onRowMove={handleRowMove}
                 onListLeave={handleListLeave}
@@ -420,6 +450,21 @@ export function MenuPage() {
             ))}
           </AnimatePresence>
         </div>
+      ) : categories.length === 0 ? (
+        <m.div
+          className="rf-wrap menu-empty"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURATION.base, ease: EASE }}
+        >
+          <p className="rf-eyebrow">Menu</p>
+          <h2 className="rf-section-title">The menu is coming soon.</h2>
+          <p className="rf-lede">
+            Check back shortly, or call the cafe at{' '}
+            <a href="tel:+639273300854">+63 927 330 0854</a> for today's drinks and
+            prices.
+          </p>
+        </m.div>
       ) : (
         <m.div
           className="rf-wrap menu-empty"

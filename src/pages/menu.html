@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Hot and iced coffee, matcha, fruit soda, croffles and pastries. See the full menu and prices."/>
 <meta name="twitter:image" content="https://erlbrewcafe.page/og/erlbrew-cafe-kawit.jpg"/>
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
-<script type="application/ld+json">
+<script type="application/ld+json" id="menu-jsonld">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -35,8 +35,18 @@
       "@type": "BreadcrumbList",
       "@id": "https://erlbrewcafe.page/menu#breadcrumb",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://erlbrewcafe.page/"},
-        {"@type": "ListItem", "position": 2, "name": "Menu", "item": "https://erlbrewcafe.page/menu"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://erlbrewcafe.page/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Menu",
+          "item": "https://erlbrewcafe.page/menu"
+        }
       ]
     },
     {
@@ -51,30 +61,717 @@
           "@type": "MenuSection",
           "name": "Hot Coffee",
           "hasMenuItem": [
-            {"@type": "MenuItem", "name": "Americano", "offers": {"@type": "Offer", "price": "69", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Cafe Latte", "offers": {"@type": "Offer", "price": "109", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Cappuccino", "offers": {"@type": "Offer", "price": "109", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Spanish Latte", "offers": {"@type": "Offer", "price": "109", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Matcha Latte", "offers": {"@type": "Offer", "price": "119", "priceCurrency": "PHP"}}
+            {
+              "@type": "MenuItem",
+              "name": "Americano 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "99",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Americano 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Dark Mocha 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Dark Mocha 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "169",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Café Latte 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "109",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Café Latte 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Cappuccino 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "109",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Cappuccino 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Hot Mocha 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "135",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Hot Mocha 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "165",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Chocolate 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "119",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Chocolate 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "White Chocolate Mocha 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "White Chocolate Mocha 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha Latte 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "119",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha Latte 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Spanish Latte 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "119",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Spanish Latte 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Hazelnut Flavored Latte 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Hazelnut Flavored Latte 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Vanilla Flavored Latte 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Vanilla Flavored Latte 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Caramel Flavored Latte 8oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Caramel Flavored Latte 12oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            }
           ]
         },
         {
           "@type": "MenuSection",
           "name": "Iced Coffee",
           "hasMenuItem": [
-            {"@type": "MenuItem", "name": "Iced Americano", "offers": {"@type": "Offer", "price": "99", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Iced Spanish Latte", "offers": {"@type": "Offer", "price": "149", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Iced Caramel Macchiato", "offers": {"@type": "Offer", "price": "149", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Iced Dirty Matcha Latte", "offers": {"@type": "Offer", "price": "149", "priceCurrency": "PHP"}}
+            {
+              "@type": "MenuItem",
+              "name": "Iced Americano",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Flavored Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Salted Caramel Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced White Chocolate Mocha",
+              "offers": {
+                "@type": "Offer",
+                "price": "169",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Dark Chocolate Mocha",
+              "offers": {
+                "@type": "Offer",
+                "price": "169",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Spanish Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Caramel Macchiato",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Dirty Matcha Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Coconut Americano",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Crème Brûlée",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            }
           ]
         },
         {
           "@type": "MenuSection",
-          "name": "Pastries and Light Bites",
+          "name": "Non-Coffee",
           "hasMenuItem": [
-            {"@type": "MenuItem", "name": "Croissant", "offers": {"@type": "Offer", "price": "110", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Biscoff Croffles", "offers": {"@type": "Offer", "price": "149", "priceCurrency": "PHP"}},
-            {"@type": "MenuItem", "name": "Banana Caramel Croffles", "offers": {"@type": "Offer", "price": "139", "priceCurrency": "PHP"}}
+            {
+              "@type": "MenuItem",
+              "name": "Dark Choco 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "165",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha Latte 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "159",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha Strawberry 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "169",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha Blueberry 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "169",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Blueberry Cream 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Strawberry Cream 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Ice Blended",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Chocolate 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Chocolate 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Mocha 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Mocha 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Matcha 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Caramel 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Caramel 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Java Chip 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Java Chip 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Strawberry Cream 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Strawberry cream 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Blueberry Cream 16oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Blueberry Cream 22oz",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Fruit Soda",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "FS Strawberry",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "FS Lychee",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "FS Blueberry",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "FS Lemon",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Pastries & Food",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Ensaymada",
+              "offers": {
+                "@type": "Offer",
+                "price": "90",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Chicken Sandwich",
+              "offers": {
+                "@type": "Offer",
+                "price": "45",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Croissant",
+              "offers": {
+                "@type": "Offer",
+                "price": "110",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Choco Banana",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Banana Caramel Croffles",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Strawberry Cream Croffles",
+              "offers": {
+                "@type": "Offer",
+                "price": "119",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "S'mores Croffles",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Choco Oreo Croffles",
+              "offers": {
+                "@type": "Offer",
+                "price": "139",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Chocolate Strawberry Cream Croffles",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Biscoff Croffles",
+              "offers": {
+                "@type": "Offer",
+                "price": "149",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Nachos + 12 OZ Fruit Soda",
+              "offers": {
+                "@type": "Offer",
+                "price": "179",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Flavored Fries",
+              "offers": {
+                "@type": "Offer",
+                "price": "110",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Fries Overload",
+              "offers": {
+                "@type": "Offer",
+                "price": "239",
+                "priceCurrency": "PHP"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Signature Coffee",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Iced Crème Brûlée",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Biscof Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "189",
+                "priceCurrency": "PHP"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Iced Pistachio Latte",
+              "offers": {
+                "@type": "Offer",
+                "price": "199",
+                "priceCurrency": "PHP"
+              }
+            }
           ]
         }
       ]

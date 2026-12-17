@@ -9,6 +9,9 @@ const sourceRoot = resolve(projectRoot, 'src');
 export default defineConfig(({ mode }) => ({
   root: sourceRoot,
   publicDir: false,
+  // Use the automatic JSX runtime even if tsconfig.json is absent from a build
+  // context (e.g. older Docker layers); prevents unimported React.createElement.
+  esbuild: { jsx: 'automatic' },
   plugins: [
     ...(mode === 'analyze'
       ? [visualizer({

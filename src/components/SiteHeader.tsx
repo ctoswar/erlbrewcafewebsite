@@ -30,7 +30,7 @@ export function SiteHeader({ current }: SiteHeaderProps) {
       <div className="rf-wrap rf-header__inner">
         <a className="rf-brand" href="/" aria-label="Erlbrew Cafe home">
           <span className="rf-brand__name">{SITE.wordmark}</span>
-          <span className="rf-brand__jp">{SITE.katakana}</span>
+          <span className="rf-brand__jp" lang="ja">{SITE.katakana}</span>
         </a>
 
         <nav

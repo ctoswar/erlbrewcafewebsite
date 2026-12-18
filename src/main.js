@@ -103,7 +103,7 @@ function renderMenu(){
   <div id="menu-tabs" role="tablist" aria-label="Menu categories" class="flex items-end gap-0 border-b border-paper/15 overflow-x-auto no-scrollbar mb-0">
     ${displayMenu.map((s,i)=>`
       <button data-tab="${i}" role="tab" id="tab-${i}" aria-selected="${i===0}" aria-controls="panel-${i}" tabindex="${i===0?0:-1}" class="menu-tab group relative flex flex-col items-start gap-1 px-6 py-4 cursor-pointer shrink-0" style="background:none;border:none;outline:none">
-        <span class="tab-jp font-jp text-[9px] tracking-[.25em] transition-colors duration-300 ${i===0?'text-gold':'text-paper/20'}">${escHtml(s.ja)}</span>
+        <span class="tab-jp font-jp text-[9px] tracking-[.25em] transition-colors duration-300 ${i===0?'text-gold':'text-paper/20'}" lang="ja">${escHtml(s.ja)}</span>
         <span class="tab-label font-display text-[15px] font-light transition-colors duration-300 ${i===0?'text-paper':'text-paper/35'}">${escHtml(s.cat)}</span>
         <span class="tab-line absolute bottom-0 left-0 right-0 h-[1.5px] transition-all duration-300 ${i===0?'opacity-100':'opacity-0'}" style="background:${i===0?'#B8935A':'transparent'}"></span>
       </button>`).join('')}
@@ -423,7 +423,9 @@ async function loadGalleryPhotos(){
     if(ph) ph.remove();
     // Insert real image
     const existing = inner.querySelector('.gal-real-img');
-    const alt = ((inner.closest('.gal-img')?.dataset.caption) || 'Gallery photo '+(i+1)) + ' at Erlbrew Café';
+    const slot = inner.closest('.gal-img');
+    const caption = slot?.dataset.caption || 'Gallery photo ' + (i + 1);
+    const alt = (typeof photo.alt === 'string' && photo.alt.trim()) || slot?.dataset.alt || (caption + ' at Erlbrew Cafe');
     const markup = responsiveImageMarkup(photo.url, alt, 'gal-real-img', 800, 600, '(max-width: 700px) 90vw, 30vw');
     if(existing){ existing.closest('picture').outerHTML = markup; continue; }
     inner.insertAdjacentHTML('beforeend', markup);
@@ -920,7 +922,7 @@ function initMap(){
     const f = document.createElement('iframe');
     f.className = 'map-frame';
     f.src = wrap.dataset.src;
-    f.title = 'Erlbrew Café on Google Maps';
+    f.title = 'Erlbrew Cafe on Google Maps';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.style.opacity = '0';

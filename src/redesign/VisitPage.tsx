@@ -374,7 +374,7 @@ export function VisitPage() {
               <p className="visit-glance__note">Open every day in San Sebastian, Kawit.</p>
               <p className="visit-glance__address">
                 <IconPin />
-                Unit 1C, Wash 'n Spices Auto Oasis, Azalea St. cor. Advincula Ave.
+                Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit, Cavite 4104, Philippines
               </p>
             </m.aside>
           </div>
@@ -601,7 +601,7 @@ export function VisitPage() {
                 <div className="map-card-v2__footer">
                   <div>
                     <h3>Erlbrew Cafe</h3>
-                    <p>Azalea St. corner Advincula Ave., San Sebastian, Kawit, Cavite.</p>
+                    <p>Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit, Cavite 4104, Philippines.</p>
                   </div>
                   <span className="map-card-v2__cta">
                     Get directions

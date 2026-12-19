@@ -23,6 +23,13 @@
 		reverse_proxy {$BACKEND:127.0.0.1:3000}
 	}
 
+	redir /menu/ /menu 301
+	redir /events/ /events 301
+	redir /contact/ /contact 301
+	redir /privacy/ /privacy 301
+	redir /cookies/ /cookies 301
+	redir /terms/ /terms 301
+
 	@menu path /menu
 	rewrite @menu /pages/menu.html
 	@events path /events

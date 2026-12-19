@@ -52,7 +52,7 @@ const ORDER_STEPS = [
   {
     number: '01',
     title: 'Walk in',
-    body: "Order at the counter and stay awhile. We're on Lot 4 Azalea St. corner Advincula Ave. in San Sebastian, Kawit, Cavite 4104.",
+    body: "Order at the counter and stay awhile. We're at Lot 4 Azalea St., Masaito, corner Advincula Ave., Kawit, Cavite 4104.",
   },
   {
     number: '02',
@@ -307,7 +307,7 @@ export function MenuPage() {
                 </span>
                 <span>
                   <IconPin />
-                  San Sebastian, Kawit, Cavite 4104
+                  Kawit, Cavite 4104, Philippines
                 </span>
               </m.div>
             </div>
@@ -557,7 +557,7 @@ export function MenuPage() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.4 }}
             >
-              We're on Lot 4 Azalea St. corner Advincula Ave. in San Sebastian, Kawit, Cavite 4104. Open
+              We're at Lot 4 Azalea St., Masaito, corner Advincula Ave., Kawit, Cavite 4104. Open
               daily, 8 AM to 9 PM — walk in, call ahead, or message us.
             </m.p>
             <Reveal className="rf-actions" delay={0.15}>

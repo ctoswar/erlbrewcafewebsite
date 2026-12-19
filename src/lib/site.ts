@@ -15,15 +15,15 @@ export const SITE = {
   instagram: 'https://instagram.com/erlbrewcafe',
   threads: 'https://www.threads.com/@erlbrewcafe',
   address: {
-    line1: "Unit 1C, Wash 'n Spices Auto Oasis",
-    line2: 'Lot 4 Azalea St. corner Advincula Ave.',
-    line3: 'San Sebastian, Kawit, Cavite 4104',
-    line4: 'Philippines',
+    line1: 'Lot 4 Azalea St., Masaito, corner Advincula Ave.',
+    line2: 'Kawit, Cavite 4104, Philippines',
+    line3: "Inside Wash 'n Spices Auto Oasis (Unit 1C)",
+    line4: '',
   },
   hoursLabel: 'Open daily · 8 AM – 9 PM',
 } as const;
 
-export const FULL_ADDRESS = `${SITE.address.line1}, ${SITE.address.line2}, ${SITE.address.line3}, ${SITE.address.line4}`;
+export const FULL_ADDRESS = `${SITE.address.line1}, ${SITE.address.line2}`;
 
 export const NAV_ITEMS = [
   { key: 'about', label: 'About', href: '/#about' },

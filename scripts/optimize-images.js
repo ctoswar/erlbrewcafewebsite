@@ -13,7 +13,7 @@ const widths = [480, 960, 1440];
 await mkdir(outputDirectory, { recursive: true });
 
 if (process.env.IMAGE_OPTIMIZER_ONLY !== '1') {
-  for (const name of ['robots.txt', 'sitemap.xml', 'llms.txt', 'googlef2a0a8b0f70348bc.html']) {
+  for (const name of ['robots.txt', 'sitemap.xml', 'llms.txt', 'googlef2a0a8b0f70348bc.html', 'BingSiteAuth.xml']) {
     await cp(path.join(publicDirectory, name), path.join(projectRoot, 'dist', name));
   }
   await cp(path.join(publicDirectory, 'og'), path.join(projectRoot, 'dist', 'og'), { recursive: true });

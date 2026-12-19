@@ -56,12 +56,12 @@ const LANDMARK_STEPS = [
   {
     number: '01',
     title: "Head to Wash 'n Spices Auto Oasis",
-    body: "We're at the corner of Azalea Street and Advincula Avenue in San Sebastian, Kawit. Look for Wash 'n Spices Auto Oasis at the corner.",
+    body: "We're at Lot 4 Azalea St., Masaito, corner Advincula Ave., Kawit, Cavite 4104. Look for Wash 'n Spices Auto Oasis at the corner.",
   },
   {
     number: '02',
     title: 'Find Unit 1C',
-    body: "Erlbrew Cafe is at Unit 1C inside Wash 'n Spices Auto Oasis, at the corner of Azalea Street and Advincula Avenue.",
+    body: "Erlbrew Cafe is inside Wash 'n Spices Auto Oasis (Unit 1C), at the corner of Azalea Street and Advincula Avenue.",
   },
   {
     number: '03',
@@ -334,8 +334,8 @@ export function VisitPage() {
                   delay: HERO_TIMING.lede,
                 }}
               >
-                We're on Azalea Street, at the corner of Advincula Avenue, in San
-                Sebastian, Kawit. Open every day, 8 AM to 9 PM. Walk in, call ahead, or send
+                We're at Lot 4 Azalea St., Masaito, corner Advincula Ave., Kawit,
+                Cavite 4104. Open every day, 8 AM to 9 PM. Walk in, call ahead, or send
                 us a message.
               </m.p>
               <m.div
@@ -371,10 +371,12 @@ export function VisitPage() {
               <span className="visit-glance__label">Today at Erlbrew</span>
               <OpenBadge status={status} />
               <p className="visit-glance__hours">{HOURS_LABEL}</p>
-              <p className="visit-glance__note">Open every day in San Sebastian, Kawit.</p>
+              <p className="visit-glance__note">Open every day in Kawit, Cavite.</p>
               <p className="visit-glance__address">
                 <IconPin />
-                Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit, Cavite 4104, Philippines
+                Lot 4 Azalea St., Masaito, corner Advincula Ave., Kawit, Cavite 4104, Philippines
+                <br />
+                Inside Wash 'n Spices Auto Oasis (Unit 1C)
               </p>
             </m.aside>
           </div>
@@ -391,13 +393,11 @@ export function VisitPage() {
               <Reveal className="visit-info__block">
                 <span className="rf-label">Address</span>
                 <address className="visit-address">
-                  Unit 1C, Wash 'n Spices Auto Oasis
+                  Lot 4 Azalea St., Masaito, corner Advincula Ave.
                   <br />
-                  Lot 4 Azalea St. corner Advincula Ave.
+                  Kawit, Cavite 4104, Philippines
                   <br />
-                  San Sebastian, Kawit, Cavite 4104
-                  <br />
-                  Philippines
+                  Inside Wash 'n Spices Auto Oasis (Unit 1C)
                 </address>
               </Reveal>
 
@@ -601,7 +601,11 @@ export function VisitPage() {
                 <div className="map-card-v2__footer">
                   <div>
                     <h3>Erlbrew Cafe</h3>
-                    <p>Unit 1C, Wash 'n Spices Auto Oasis, Lot 4 Azalea St. corner Advincula Ave., San Sebastian, Kawit, Cavite 4104, Philippines.</p>
+                    <p>
+                      Lot 4 Azalea St., Masaito, corner Advincula Ave., Kawit, Cavite 4104, Philippines.
+                      <br />
+                      Inside Wash 'n Spices Auto Oasis (Unit 1C).
+                    </p>
                   </div>
                   <span className="map-card-v2__cta">
                     Get directions
@@ -708,7 +712,7 @@ export function VisitPage() {
             <Reveal delay={0.08}>
               <p className="rf-lede rf-lede--small">
                 Look for Wash 'n Spices Auto Oasis at the corner of Azalea Street and
-                Advincula Avenue. We're at Unit 1C.
+                Advincula Avenue. We're inside, at Unit 1C.
               </p>
             </Reveal>
             <Reveal className="rf-actions" delay={0.14}>

@@ -855,6 +855,8 @@ function initLightbox(){
       const clone = document.createElement('img');
       clone.src = img.src;
       clone.alt = img.alt;
+      clone.setAttribute('width', img.getAttribute('width') || '800');
+      clone.setAttribute('height', img.getAttribute('height') || '600');
       content.appendChild(clone);
     } else {
       const div = document.createElement('div');

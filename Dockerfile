@@ -35,6 +35,7 @@ COPY tsconfig.json ./
 COPY src ./src
 COPY vite.config.js ./
 COPY scripts/optimize-images.js ./scripts/
+COPY scripts/prerender.js ./scripts/
 COPY server/public ./server/public
 COPY server/uploads ./server/uploads
 
